@@ -11,3 +11,17 @@
  .app-shell{max-width:none;padding:0}.topbar,.no-print,.book-toolbar,.book-actions{display:none!important}
  .book-screen{max-width:none;padding:0}.book-cover{min-height:265mm;border:0;break-after:page}.book-intro{break-after:page;padding:55mm 15mm}.book-chapter{break-before:page}.chapter-opener{min-height:230mm;break-after:page}.book-entry{min-height:235mm;break-inside:avoid;justify-content:center}.book-entry>img{height:155mm;object-fit:contain}.book-placeholder{height:120mm}.book-ending{min-height:240mm;break-before:page}
 }
+
+
+/* Checklist-first home finish and challenge checkboxes */
+.hunt-checkbox{display:flex;align-items:center;justify-content:center;cursor:pointer;padding:5px;position:relative}
+.hunt-checkbox input{position:absolute;opacity:0;width:1px;height:1px}
+.hunt-checkbox .check-box{width:23px;height:23px;border:1px solid #bdb5a7;background:#f8f5ee;color:#fff;display:flex;align-items:center;justify-content:center;transition:background .18s,border-color .18s}
+.hunt-checkbox input:checked+.check-box{background:#778265;border-color:#778265}
+.hunt-checkbox input:focus-visible+.check-box{outline:2px solid #b45f45;outline-offset:3px}
+.home-finish{margin:42px 0 28px;padding:30px;border:1px solid #d9d3c7;background:#eee9df;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.home-finish>div{flex:1 1 280px}
+.home-finish h2{font-family:"Playfair Display",serif;font-size:28px;font-weight:500;letter-spacing:-.04em;margin:12px 0 7px}
+.home-finish p{font-size:12px;line-height:1.7;color:#777164;margin:0;max-width:420px}
+.home-finish .primary-button,.home-finish .secondary-button{white-space:nowrap}
+@media(max-width:650px){.home-finish{align-items:flex-start;flex-direction:column;padding:22px}.home-finish .primary-button,.home-finish .secondary-button{width:100%;justify-content:space-between}}
