@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowLeft, ArrowUpRight, BookOpen, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Image as ImageIcon, Plus, Printer, Sparkles, Upload, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Image as ImageIcon, Plus, Printer, Sparkles, Upload, X, Moon, Sun } from "lucide-react";
 import "./styles.css";
 
 const days = [
@@ -49,7 +49,7 @@ async function putPhoto(p){const db=await dbOpen();return new Promise((res,rej)=
 async function removePhoto(id){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
 const progressKey="la-photo-club-checks-v2";
 function App(){
- const [screen,setScreen]=useState("home"),[day,setDay]=useState(1),[selected,setSelected]=useState(null);
+ const [screen,setScreen]=useState("home"),[day,setDay]=useState(1),[selected,setSelected]=useState(null);\n const [night,setNight]=useState(()=>localStorage.getItem("lapc-night-mode")==="true");\n useEffect(()=>{localStorage.setItem("lapc-night-mode",String(night));},[night]);
  const [photos,setPhotos]=useState([]),[checks,setChecks]=useState(()=>{try{return JSON.parse(localStorage.getItem(progressKey)||"{}")}catch{return {}}});
  const [toast,setToast]=useState(""),[lightbox,setLightbox]=useState(null),[urls,setUrls]=useState({});
  const [bookTitle,setBookTitle]=useState("Los Angeles — A Photo Journal");
@@ -74,10 +74,10 @@ function App(){
  const percent=Math.round(count/total*100);
  const startPrint=()=>{setScreen("book");setTimeout(()=>window.print(),500);};
  const bookPages=days.flatMap(d=>d.challenges.map((c,i)=>({d,i,c,p:findPhoto(challengeId(d.id,i))})));
- return <div className="app-shell">
+ return <div className={`app-shell ${night?"night-mode":""}`}>
   <input ref={picker} className="hidden-input" type="file" accept="image/*" onChange={onSingle}/>
   <input ref={bulkPicker} className="hidden-input" type="file" accept="image/*" multiple onChange={onBulk}/>
-  <header className="topbar no-print"><button className="brand" onClick={()=>setScreen("home")}><span className="brand-mark">LA<span>•</span>PC</span><span className="brand-name">PHOTO CLUB</span></button><div className="top-meta"><span className="live-dot"/> LOS ANGELES <span className="meta-divider">/</span> VOL. 01</div></header>
+  <header className="topbar no-print"><button className="brand" onClick={()=>setScreen("home")}><span className="brand-mark">LA<span>•</span>PC</span><span className="brand-name">PHOTO CLUB</span></button><div className="top-meta"><span className="live-dot"/> LOS ANGELES <span className="meta-divider">/</span> VOL. 01</div><button className="theme-toggle" onClick={()=>setNight(v=>!v)} aria-label={night?"Switch to day mode":"Switch to night mode"} title={night?"Switch to day mode":"Switch to night mode"}>{night?<Sun size={17}/>:<Moon size={17}/>}<span>{night?"DAY MODE":"NIGHT MODE"}</span></button></header>
   {screen==="home"&&<main>
    <section className="hero"><div className="hero-copy"><div className="eyebrow"><span>FIELD NOTES NO. 001</span><span>3 DAYS · 30 FRAMES</span></div><h1>A little<br/><em>LA adventure.</em></h1><p className="hero-desc">Thirty little things to find, frame and keep. Take the pictures on your new camera. Upload them when you're home. Make a book of it all.</p><button className="primary-button" onClick={()=>setScreen("hunt")}>Explore the challenges <ArrowUpRight size={17}/></button></div><div className="hero-art"><div className="sun-disc"/><div className="palm palm-one">♧</div><div className="palm palm-two">♧</div><div className="road-lines"/><div className="hero-stamp"><span>THE</span><strong>LOS<br/>ANGELES</strong><span>PHOTO DIARY</span></div></div></section>
    <section className="progress-section"><div className="section-heading"><div><span className="eyebrow">YOUR PHOTO JOURNAL</span><h2>The trip, in frames.</h2></div><span className="progress-number">{String(count).padStart(2,"0")}<small> / 30</small></span></div><div className="progress-track"><div style={{width:`${percent}%`}}/></div><div className="progress-caption"><span>{count?`${count} little moments collected.`:"Your first frame is waiting."}</span><span>{percent}% COMPLETE</span></div><div className="day-cards">{days.map(d=><button key={d.id} className={`day-card ${["terracotta","olive","blue"][d.id-1]}`} onClick={()=>{setDay(d.id);setScreen("hunt")}}><div className="day-card-top"><span>{d.title.toUpperCase()}</span><span>{d.challenges.filter((_,i)=>done(challengeId(d.id,i))).length}/10</span></div><div className="day-card-title">{d.title}</div><div className="day-card-sub">{d.subtitle}</div><div className="mini-track"><i style={{width:`${d.challenges.filter((_,i)=>done(challengeId(d.id,i))).length*10}%`}}/></div><span className="card-arrow"><ArrowUpRight size={16}/></span></button>)}</div></section>
