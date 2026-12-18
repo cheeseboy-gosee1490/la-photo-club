@@ -25,3 +25,33 @@
 .home-finish p{font-size:12px;line-height:1.7;color:#777164;margin:0;max-width:420px}
 .home-finish .primary-button,.home-finish .secondary-button{white-space:nowrap}
 @media(max-width:650px){.home-finish{align-items:flex-start;flex-direction:column;padding:22px}.home-finish .primary-button,.home-finish .secondary-button{width:100%;justify-content:space-between}}
+
+
+/* Persistent editorial night mode */
+.theme-toggle{border:1px solid #d8d1c5;background:transparent;color:#777164;min-height:38px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.08em}
+.theme-toggle:hover{border-color:#b45f45;color:#b45f45}
+.topbar{gap:14px}
+.night-mode{background:#201f1c;color:#e9e2d5;color-scheme:dark}
+body:has(.night-mode){background:#201f1c}
+.night-mode .topbar,.night-mode .challenge-row,.night-mode .day-bottom,.night-mode .book-entry,.night-mode .book-intro{border-color:#45423b}
+.night-mode .top-meta,.night-mode .eyebrow,.night-mode .progress-caption,.night-mode .footer,.night-mode .detail-number,.night-mode .day-bottom,.night-mode .challenge-index,.night-mode .manual-note,.night-mode .back-link,.night-mode .day-switch button,.night-mode .lightbox-caption>div>span{color:#aaa18f}
+.night-mode .brand-name{border-color:#555044}
+.night-mode .icon-button,.night-mode .theme-toggle,.night-mode .day-switch button,.night-mode .secondary-button,.night-mode .text-button{background:transparent;border-color:#514c42;color:#ddd4c4}
+.night-mode .hero-desc,.night-mode .page-intro p,.night-mode .detail-prompt,.night-mode .detail-tip,.night-mode .home-finish p,.night-mode .book-intro p,.night-mode .book-entry-copy p{color:#b8b0a1}
+.night-mode .progress-track,.night-mode .mini-track{background:#49453c}
+.night-mode .day-card{filter:brightness(.78) saturate(.8)}
+.night-mode .challenge-main small,.night-mode .challenge-status{color:#aaa18f}
+.night-mode .hunt-checkbox .check-box,.night-mode .complete-toggle .check-box{background:#302e29;border-color:#777061}
+.night-mode .home-finish,.night-mode .upload-panel,.night-mode .gallery-empty,.night-mode .privacy-note{background:#2b2924;border-color:#514c42;color:#e9e2d5}
+.night-mode .upload-panel small,.night-mode .gallery-empty span{color:#b8b0a1}
+.night-mode .inbox-card,.night-mode .book-placeholder,.night-mode .empty-photo{background:#2b2924;border-color:#514c42;color:#c9c0b0}
+.night-mode .inbox-card select{background:#201f1c;color:#e9e2d5;border-color:#514c42}
+.night-mode .book-cover{background:#29271f;color:#eee5d4}
+.night-mode .book-cover-art{filter:brightness(.78)}
+.night-mode .book-ending{background:#29271f;color:#eee5d4}
+.night-mode .lightbox{background:#29271f;color:#eee5d4}
+.night-mode .modal-backdrop{background:rgba(0,0,0,.82)}
+.night-mode .bonus-fab{background:#d1c5ad;color:#24221e}
+.night-mode .footer{border-color:#45423b}
+.night-mode .challenge-row{background:transparent}
+@media(max-width:650px){.theme-toggle{padding:0 9px}.theme-toggle span{display:none}.topbar{gap:8px}}
