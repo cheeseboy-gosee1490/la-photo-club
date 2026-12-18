@@ -55,3 +55,13 @@ body:has(.night-mode){background:#201f1c}
 .night-mode .footer{border-color:#45423b}
 .night-mode .challenge-row{background:transparent}
 @media(max-width:650px){.theme-toggle{padding:0 9px}.theme-toggle span{display:none}.topbar{gap:8px}}
+
+/* Strong contrast override for the three homepage cards in night mode */
+.app-shell.night-mode .day-cards .day-card,
+.app-shell.night-mode .day-cards .day-card.terracotta,
+.app-shell.night-mode .day-cards .day-card.olive,
+.app-shell.night-mode .day-cards .day-card.blue{background:#302e29!important;border-color:#514c42!important;color:#f0e8da!important;filter:none!important}
+.app-shell.night-mode .day-cards .day-card .day-card-top,
+.app-shell.night-mode .day-cards .day-card .day-card-sub,
+.app-shell.night-mode .day-cards .day-card .card-arrow{color:#c9c0b0!important}
+.app-shell.night-mode .day-cards .day-card .day-card-title{color:#f5eddf!important}
