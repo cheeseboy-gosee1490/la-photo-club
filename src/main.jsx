@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowLeft, ArrowUpRight, BookOpen, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Image as ImageIcon, Plus, Printer, Sparkles, Upload, X, Moon, Sun } from "lucide-react";
 import "./styles.css";
+import { createClient } from "@supabase/supabase-js";
+
+const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
 
 const days = [
  {id:1,title:"The City",subtitle:"A first impression",intro:"Find the big, unmistakable moments that make this place feel like nowhere else.",challenges:[
@@ -49,6 +52,9 @@ async function putPhoto(p){const db=await dbOpen();return new Promise((res,rej)=
 async function removePhoto(id){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
 const progressKey="la-photo-club-checks-v2";
 function App(){
+ const [session,setSession]=useState(null),[authLoading,setAuthLoading]=useState(true);
+ const [authEmail,setAuthEmail]=useState(""),[authPassword,setAuthPassword]=useState(""),[authMode,setAuthMode]=useState("signin"),[authBusy,setAuthBusy]=useState(false),[authMessage,setAuthMessage]=useState("");
+ const [tripId,setTripId]=useState(null);
  const [screen,setScreen]=useState("home"),[day,setDay]=useState(1),[selected,setSelected]=useState(null);
  const [night,setNight]=useState(()=>localStorage.getItem("lapc-night-mode")==="true");
  useEffect(()=>{localStorage.setItem("lapc-night-mode",String(night));},[night]);
@@ -61,6 +67,38 @@ function App(){
  useEffect(()=>{localStorage.setItem(progressKey,JSON.stringify(checks));},[checks]);
  useEffect(()=>{const u={};photos.forEach(p=>u[p.id]=URL.createObjectURL(p.blob));setUrls(u);return()=>Object.values(u).forEach(URL.revokeObjectURL);},[photos]);
  const notify=(s)=>{setToast(s);setTimeout(()=>setToast(""),2600)};
+ useEffect(()=>{
+   supabase.auth.getSession().then(({data})=>{setSession(data.session);setAuthLoading(false);});
+   const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{setSession(next);setAuthLoading(false);});
+   return ()=>subscription.unsubscribe();
+ },[]);
+ useEffect(()=>{
+   if(!session?.user)return;
+   let cancelled=false;
+   (async()=>{
+     const {data:existing,error}=await supabase.from("trips").select("id").eq("owner_id",session.user.id).limit(1).maybeSingle();
+     if(error){notify("Couldn't load your cloud journal: "+error.message);return;}
+     let id=existing?.id;
+     if(!id){
+       const {data:created,error:createError}=await supabase.from("trips").insert({name:"Los Angeles Photo Club",owner_id:session.user.id}).select("id").single();
+       if(createError){notify("Couldn't create your cloud journal: "+createError.message);return;}
+       id=created.id;
+     }
+     if(!cancelled)setTripId(id);
+   })();
+   return ()=>{cancelled=true;};
+ },[session?.user?.id]);
+ const submitAuth=async(e)=>{
+   e.preventDefault();setAuthBusy(true);setAuthMessage("");
+   const result=authMode==="signup"
+     ? await supabase.auth.signUp({email:authEmail,password:authPassword})
+     : await supabase.auth.signInWithPassword({email:authEmail,password:authPassword});
+   setAuthBusy(false);
+   if(result.error){setAuthMessage(result.error.message);return;}
+   if(authMode==="signup"&&!result.data.session)setAuthMessage("Check your email for a confirmation link, then come back here to sign in.");
+   else setAuthMessage("Signed in successfully.");
+ };
+ const signOut=async()=>{await supabase.auth.signOut();setTripId(null);setPhotos([]);setChecks({});setScreen("home");};
  const count=Object.values(checks).filter(Boolean).length, total=30;
  const challengeId=(d,i)=>`${d}-${i}`;
  const findPhoto=(id)=>photos.find(p=>p.challengeId===id);
@@ -76,10 +114,12 @@ function App(){
  const percent=Math.round(count/total*100);
  const startPrint=()=>{setScreen("book");setTimeout(()=>window.print(),500);};
  const bookPages=days.flatMap(d=>d.challenges.map((c,i)=>({d,i,c,p:findPhoto(challengeId(d.id,i))})));
+ if(authLoading)return <div className="auth-screen"><div className="auth-card"><span className="eyebrow">LA PHOTO CLUB</span><h1>Opening your journal<em>.</em></h1></div></div>;
+ if(!session)return <div className="auth-screen"><form className="auth-card" onSubmit={submitAuth}><span className="eyebrow">LA PHOTO CLUB · PRIVATE JOURNAL</span><h1>{authMode==="signup"?"Create your account":"Welcome back"}<em>.</em></h1><p>Sign in to keep your LA adventure and photographs safely backed up.</p><label>Email address<input type="email" required autoComplete="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com"/></label><label>Password<input type="password" required minLength={6} autoComplete={authMode==="signup"?"new-password":"current-password"} value={authPassword} onChange={e=>setAuthPassword(e.target.value)} placeholder="At least 6 characters"/></label><button className="primary-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":authMode==="signup"?"Create account":"Sign in"} <ArrowUpRight size={16}/></button>{authMessage&&<p className="auth-message">{authMessage}</p>}<button type="button" className="auth-switch" onClick={()=>{setAuthMode(authMode==="signup"?"signin":"signup");setAuthMessage("");}}>{authMode==="signup"?"Already have an account? Sign in":"New to LA Photo Club? Create an account"}</button></form></div>;
  return <div className={`app-shell ${night?"night-mode":""}`}>
   <input ref={picker} className="hidden-input" type="file" accept="image/*" onChange={onSingle}/>
   <input ref={bulkPicker} className="hidden-input" type="file" accept="image/*" multiple onChange={onBulk}/>
-  <header className="topbar no-print"><button className="brand" onClick={()=>setScreen("home")}><span className="brand-mark">LA<span>•</span>PC</span><span className="brand-name">PHOTO CLUB</span></button><div className="top-meta"><span className="live-dot"/> LOS ANGELES <span className="meta-divider">/</span> VOL. 01</div><button className="theme-toggle" onClick={()=>setNight(v=>!v)} aria-label={night?"Switch to day mode":"Switch to night mode"} title={night?"Switch to day mode":"Switch to night mode"}>{night?<Sun size={17}/>:<Moon size={17}/>}<span>{night?"DAY MODE":"NIGHT MODE"}</span></button></header>
+  <header className="topbar no-print"><button className="brand" onClick={()=>setScreen("home")}><span className="brand-mark">LA<span>•</span>PC</span><span className="brand-name">PHOTO CLUB</span></button><div className="top-meta"><span className="live-dot"/> LOS ANGELES <span className="meta-divider">/</span> VOL. 01</div><button className="theme-toggle" onClick={()=>setNight(v=>!v)} aria-label={night?"Switch to day mode":"Switch to night mode"} title={night?"Switch to day mode":"Switch to night mode"}>{night?<Sun size={17}/>:<Moon size={17}/>}<span>{night?"DAY MODE":"NIGHT MODE"}</span></button><button className="signout-button" onClick={signOut} title={session.user.email}>SIGN OUT</button></header>
   {screen==="home"&&<main>
    <section className="hero"><div className="hero-copy"><div className="eyebrow"><span>FIELD NOTES NO. 001</span><span>3 DAYS · 30 FRAMES</span></div><h1>A little<br/><em>LA adventure.</em></h1><p className="hero-desc">Thirty little things to find, frame and keep. Take the pictures on your new camera. Upload them when you're home. Make a book of it all.</p><button className="primary-button" onClick={()=>setScreen("hunt")}>Explore the challenges <ArrowUpRight size={17}/></button></div><div className="hero-art"><div className="sun-disc"/><div className="palm palm-one">♧</div><div className="palm palm-two">♧</div><div className="road-lines"/><div className="hero-stamp"><span>THE</span><strong>LOS<br/>ANGELES</strong><span>PHOTO DIARY</span></div></div></section>
    <section className="progress-section"><div className="section-heading"><div><span className="eyebrow">YOUR PHOTO JOURNAL</span><h2>The trip, in frames.</h2></div><span className="progress-number">{String(count).padStart(2,"0")}<small> / 30</small></span></div><div className="progress-track"><div style={{width:`${percent}%`}}/></div><div className="progress-caption"><span>{count?`${count} little moments collected.`:"Your first frame is waiting."}</span><span>{percent}% COMPLETE</span></div><div className="day-cards">{days.map(d=><button key={d.id} className={`day-card ${["terracotta","olive","blue"][d.id-1]}`} style={night?{backgroundColor:"#302e29",borderColor:"#514c42",color:"#f5eddf"}:undefined} onClick={()=>{setDay(d.id);setScreen("hunt")}}><div className="day-card-top" style={night?{color:"#c9c0b0"}:undefined}><span>{d.title.toUpperCase()}</span><span>{d.challenges.filter((_,i)=>done(challengeId(d.id,i))).length}/10</span></div><div className="day-card-title" style={night?{color:"#f5eddf"}:undefined}>{d.title}</div><div className="day-card-sub" style={night?{color:"#c9c0b0"}:undefined}>{d.subtitle}</div><div className="mini-track"><i style={{width:`${d.challenges.filter((_,i)=>done(challengeId(d.id,i))).length*10}%`}}/></div><span className="card-arrow" style={night?{color:"#c9c0b0"}:undefined}><ArrowUpRight size={16}/></span></button>)}</div></section>
