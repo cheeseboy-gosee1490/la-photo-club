@@ -1,177 +1,118 @@
- :root{font-family:"Nunito Sans",sans-serif;color:#292820;background:#f4f0e8;font-synthesis:none;text-rendering:optimizeLegibility}
-*{box-sizing:border-box}body{margin:0;background:#f4f0e8}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #b65d43;outline-offset:4px}.app-shell{max-width:1180px;margin:0 auto;padding:0 54px;min-height:100vh}.topbar{height:78px;border-bottom:1px solid #d9d3c7;display:flex;align-items:center;justify-content:space-between}.brand{border:0;background:none;padding:0;display:flex;align-items:center;gap:11px}.brand-mark{font-family:"Lilita One",sans-serif;font-size:24px;font-weight:700;letter-spacing:-2px}.brand-mark span{color:#bb674b}.brand-name,.top-meta,.eyebrow,.hero-foot,.progress-caption,.day-card-top,.mini-track,.footer,.detail-number,.day-switch button,.day-bottom,.challenge-index,.manual-note,.gallery-stats span,.gallery-photo span,.lightbox-caption>div>span,.lightbox-caption button,.detail-nav button{font-family:"DM Mono",monospace;letter-spacing:.09em;font-size:9px}.brand-name{font-size:8px;letter-spacing:.2em;border-left:1px solid #c9c1b4;padding-left:11px}.top-meta{color:#777265;display:flex;align-items:center;gap:10px}.live-dot{width:6px;height:6px;border-radius:50%;background:#8c966b}.meta-divider{color:#c0b8a9}.icon-button{border:1px solid #d8d1c5;background:transparent;width:38px;height:38px;border-radius:50%;display:grid;place-items:center}.hero{display:grid;grid-template-columns:1.04fr .96fr;min-height:490px;padding:60px 0 48px;gap:45px}.hero-copy{display:flex;flex-direction:column;align-items:flex-start}.eyebrow{color:#8c8679;display:flex;gap:18px;align-items:center}.hero h1,.page-intro h1,.challenge-detail h1{font-family:"Lilita One",sans-serif;font-size:clamp(54px,7vw,88px);font-weight:500;line-height:.98;letter-spacing:-.055em;margin:42px 0 20px}.hero h1 em,.page-intro h1 em,.challenge-detail h1 em{color:#b86449;font-weight:500}.hero-desc{font-size:14px;line-height:1.8;color:#777164;max-width:350px;margin:0 0 28px}.primary-button{border:0;background:#b45f45;color:#fff;padding:15px 20px;display:inline-flex;align-items:center;gap:24px;font-size:11px;letter-spacing:.04em;transition:background .2s,transform .2s}.primary-button:hover{background:#984c36;transform:translateY(-1px)}.hero-foot{margin-top:auto;padding-top:30px;width:100%;display:flex;justify-content:space-between;color:#9a9386;font-size:8px}.hero-art{position:relative;overflow:hidden;min-height:385px;background:#d9d9c6;background:linear-gradient(155deg,#e2d9bd 0%,#d5c5a4 55%,#b5b99c 100%);isolation:isolate}.hero-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(80,70,50,.025) 5px 6px);opacity:.8}.sun-disc{position:absolute;width:190px;height:190px;border-radius:50%;background:#e8a66f;top:45px;right:75px;box-shadow:0 0 0 20px rgba(232,166,111,.13),0 0 0 40px rgba(232,166,111,.08)}.palm{position:absolute;color:#3e5140;font-size:210px;line-height:1;z-index:1;transform:rotate(-20deg);text-shadow:2px 4px 0 rgba(35,52,38,.08)}.palm-one{left:10px;top:-26px}.palm-two{right:-45px;top:58px;font-size:165px;transform:rotate(20deg)}.road-lines{position:absolute;bottom:-90px;left:-5%;width:110%;height:210px;background:#b0a58a;transform:perspective(240px) rotateX(30deg);border-top:5px solid rgba(245,235,207,.6)}.road-lines:after{content:"";position:absolute;left:50%;height:100%;border-left:3px dashed rgba(245,235,207,.7)}.hero-stamp{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-7deg);border:1px solid rgba(55,67,49,.65);color:#394b3a;padding:13px 19px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(230,222,198,.15);mix-blend-mode:multiply}.hero-stamp span{font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.22em}.hero-stamp strong{font-family:"Lilita One",sans-serif;font-size:29px;line-height:.9;letter-spacing:-.04em}.art-caption{position:absolute;z-index:4;bottom:18px;left:20px;color:#f4efdf;font-family:"DM Mono",monospace;font-size:8px;line-height:1.6;letter-spacing:.14em}.progress-section{padding:32px 0 52px;border-top:1px solid #d9d3c7}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section-heading h2{font-family:"Lilita One",sans-serif;font-weight:500;font-size:31px;margin:8px 0 0;letter-spacing:-.03em}.progress-number{font-family:"Lilita One",sans-serif;font-size:38px;color:#b45f45}.progress-number small{font-family:"DM Mono",monospace;font-size:11px;color:#969083}.progress-track,.mini-track{height:3px;background:#ded8cc;overflow:hidden}.progress-track>div,.mini-track i{display:block;height:100%;background:#b45f45;transition:width .3s}.progress-caption{display:flex;justify-content:space-between;color:#898374;margin-top:10px;font-size:8px}.day-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:27px}.day-card{position:relative;text-align:left;border:1px solid #d8d1c5;padding:17px 17px 16px;min-height:130px;overflow:hidden;transition:transform .2s,border-color .2s}.day-card:hover{transform:translateY(-3px);border-color:#aaa18f}.day-card.terracotta{background:#eee0d6}.day-card.olive{background:#e6e7d9}.day-card.blue{background:#dfe5e3}.day-card-top{display:flex;justify-content:space-between;color:#827b6e;font-size:8px}.day-card-title{font-family:"Lilita One",sans-serif;font-size:26px;margin-top:19px}.day-card-sub{font-size:10px;color:#817b70;margin-top:2px}.mini-track{margin-top:13px;height:2px}.mini-track i{background:#777f61}.card-arrow{position:absolute;right:16px;bottom:15px;color:#898273}.quote-strip{border-top:1px solid #d9d3c7;border-bottom:1px solid #d9d3c7;padding:26px 0;display:flex;align-items:center;gap:16px}.quote-mark{font-family:"Lilita One",sans-serif;font-size:46px;color:#b45f45;line-height:.7}.quote-strip p{font-family:"Lilita One",sans-serif;font-size:20px;font-style:italic;margin:0}.quote-credit{margin-left:auto;font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.1em;color:#958e81;white-space:nowrap}.footer{padding:22px 0 30px;display:flex;justify-content:space-between;color:#9b9488;font-size:8px}.bonus-fab{position:fixed;right:24px;bottom:22px;border:1px solid #d0c7b9;background:#f8f5ee;box-shadow:0 5px 20px #40372916;padding:11px 14px;display:flex;gap:9px;align-items:center;color:#8c624e;font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.1em}.inner-page{max-width:790px;margin:0 auto;padding:38px 0 20px}.back-link{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;color:#817a6e;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.1em}.page-intro{padding:40px 0 25px}.page-intro h1{font-size:66px;margin:15px 0 12px}.page-intro p{color:#7c766a;font-size:13px;line-height:1.7;max-width:490px;margin:0}.day-switch{display:flex;border-bottom:1px solid #d9d3c7;gap:28px}.day-switch button{background:none;border:0;padding:13px 0;color:#999184;position:relative;font-size:9px}.day-switch button.selected{color:#b45f45}.day-switch button.selected:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#b45f45}.challenge-list{padding-top:7px}.challenge-row{display:flex;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #e0dbd1;background:transparent;padding:16px 3px;gap:17px}.challenge-row:hover .challenge-main strong{color:#b45f45}.challenge-index{color:#aaa294;width:20px}.challenge-main{display:flex;flex-direction:column;gap:5px;flex:1}.challenge-main strong{font-family:"Lilita One",sans-serif;font-size:19px;font-weight:500;transition:color .2s}.challenge-main small{font-size:11px;color:#898274}.challenge-status{width:27px;height:27px;border:1px solid #d4cdbf;border-radius:50%;display:grid;place-items:center;color:#a49b8d}.challenge-status.done{background:#778265;border-color:#778265;color:white}.challenge-thumb{width:42px;height:42px;object-fit:cover;border-radius:2px}.row-chevron{color:#aaa294}.challenge-row.is-done .challenge-main strong{color:#777f61}.day-bottom{display:flex;justify-content:space-between;padding:20px 2px;color:#8c8679;font-size:8px}.detail-number{color:#8c8679;margin-top:43px}.detail-number span{color:#b45f45;margin:0 7px}.challenge-detail h1{font-size:66px;margin:15px 0 8px}.detail-prompt{font-family:"Lilita One",sans-serif;font-size:22px;margin:0 0 8px}.detail-tip{font-size:12px;color:#827b70;line-height:1.7;max-width:550px;margin:0 0 24px}.photo-stage{background:#e9e4d9;border:1px solid #ddd6ca;min-height:270px;display:grid;place-items:center;overflow:hidden}.photo-stage>img{width:100%;max-height:540px;object-fit:contain;cursor:zoom-in}.empty-photo{display:flex;flex-direction:column;align-items:center;gap:10px;color:#aaa191;padding:55px 10px}.empty-photo span{font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.16em}.empty-photo small{font-family:"Lilita One",sans-serif;font-style:italic;font-size:14px}.detail-actions{display:flex;align-items:center;gap:20px;margin:17px 0}.capture-button{gap:12px}.text-button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:#a75b43;font-size:11px;padding:8px 0}.complete-toggle{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #ded8cc;background:transparent;padding:14px;text-align:left;font-size:11px;color:#716b60}.check-box{width:18px;height:18px;border:1px solid #c9c1b4;display:grid;place-items:center;color:white}.complete-toggle.checked .check-box{background:#778265;border-color:#778265}.manual-note{margin-left:auto;font-size:7px;color:#aaa294}.detail-nav{display:flex;justify-content:space-between;border-top:1px solid #ded8cc;margin-top:25px;padding-top:17px}.detail-nav button{display:flex;align-items:center;gap:6px;background:none;border:0;color:#817a6e;font-size:8px}.detail-nav button:disabled{opacity:.3;cursor:default}.gallery-stats{display:flex;align-items:baseline;gap:10px;border-top:1px solid #d9d3c7;border-bottom:1px solid #d9d3c7;padding:15px 0;margin-bottom:20px}.gallery-stats strong{font-family:"Lilita One",sans-serif;font-size:30px;font-weight:500;color:#b45f45}.gallery-stats span{color:#8b8478}.gallery-stats .gallery-note{margin-left:auto;font-size:8px}.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery-photo{border:0;background:transparent;padding:0;text-align:left}.gallery-photo img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#e7e1d5}.gallery-photo span{display:block;padding:9px 0;color:#817a6e;font-size:8px}.gallery-empty{min-height:270px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:11px;color:#a29a8c}.gallery-empty strong{font-family:"Lilita One",sans-serif;font-size:22px;font-weight:500;color:#504b42}.gallery-empty span{font-size:11px}.modal-backdrop{position:fixed;inset:0;background:#211f1bd9;z-index:20;display:grid;place-items:center;padding:20px}.bonus-modal,.lightbox{position:relative;background:#f4f0e8;width:min(500px,100%);padding:34px}.modal-close{position:absolute;right:14px;top:14px;border:0;background:transparent;color:#817a6e}.bonus-modal h2{font-family:"Lilita One",sans-serif;font-weight:500;font-size:40px;margin:15px 0 5px}.bonus-modal>p{font-size:12px;color:#817a6e;margin:0 0 20px}.bonus-row{display:flex;align-items:center;gap:15px;padding:13px 0;border-top:1px solid #ded8cc}.bonus-row>span{font-family:"DM Mono",monospace;font-size:9px;color:#b45f45}.bonus-row div{display:flex;flex-direction:column;gap:4px;flex:1}.bonus-row strong{font-family:"Lilita One",sans-serif;font-size:17px;font-weight:500}.bonus-row small{font-size:10px;color:#827b70}.bonus-row>svg{color:#a58c67}.lightbox{width:min(720px,100%);padding:15px}.lightbox>img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#e9e4d9}.lightbox-caption{display:flex;justify-content:space-between;align-items:center;padding:15px 4px 2px}.lightbox-caption>div{display:flex;flex-direction:column;gap:4px}.lightbox-caption>div>span{color:#8b8478}.lightbox-caption strong{font-family:"Lilita One",sans-serif;font-size:20px;font-weight:500}.lightbox-caption button{display:flex;align-items:center;gap:7px;border:0;background:none;color:#a75b43;font-size:8px}.toast{position:fixed;left:50%;bottom:75px;transform:translateX(-50%);z-index:30;background:#33382d;color:#fff;padding:12px 17px;display:flex;align-items:center;gap:9px;font-size:11px;box-shadow:0 5px 20px #0002;white-space:nowrap}.hidden-input{display:none}
-@media(max-width:760px){.app-shell{padding:0 22px}.topbar{height:66px}.top-meta{font-size:8px}.hero{grid-template-columns:1fr;gap:30px;padding:38px 0 32px}.hero h1{font-size:66px;margin:32px 0 17px}.hero-art{min-height:310px}.hero-foot{margin-top:34px}.day-cards{gap:8px}.day-card{padding:13px 11px;min-height:125px}.day-card-title{font-size:21px}.day-card-top{font-size:7px}.section-heading h2{font-size:26px}.quote-strip{gap:9px}.quote-strip p{font-size:17px}.quote-credit{display:none}.footer{font-size:7px;gap:10px}.inner-page{padding-top:28px}.page-intro{padding:32px 0 22px}.page-intro h1,.challenge-detail h1{font-size:56px}.challenge-main strong{font-size:17px}.challenge-main small{font-size:10px}.challenge-row{gap:11px;padding:14px 1px}.gallery-grid{grid-template-columns:repeat(2,1fr)}.bonus-fab{right:12px;bottom:12px;padding:10px 12px}.detail-number{margin-top:32px}.photo-stage{min-height:230px}}
-@media(max-width:380px){.app-shell{padding:0 16px}.top-meta{letter-spacing:.04em;gap:6px}.brand-name{display:none}.day-card-title{font-size:18px}.day-card{padding:11px 9px}.progress-number{font-size:31px}.hero h1{font-size:58px}}
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { ArrowLeft, ArrowUpRight, BookOpen, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Image as ImageIcon, Plus, Printer, Sparkles, Upload, X, Moon, Sun } from "lucide-react";
+import "./styles.css";
 
-.home-actions{display:flex;gap:12px;margin:28px 0 10px;flex-wrap:wrap}.secondary-button{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1px solid #d5cec1;padding:12px 15px;color:#625c51;font-size:11px}.secondary-button span{font-family:"DM Mono",monospace;color:#b45f45}.upload-small{display:flex;align-items:center;gap:5px;background:transparent;border:1px solid #d8d1c5;padding:7px 8px;color:#a65b43;font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.06em}.challenge-row{display:flex;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #e0dbd1;background:transparent;padding:16px 3px;gap:14px}.challenge-main{display:flex;flex-direction:column;gap:5px;flex:1;border:0;background:transparent;text-align:left;padding:0}.challenge-thumb{width:43px;height:43px;object-fit:cover;border-radius:2px}.upload-note{font-size:10px;color:#8c8579;line-height:1.6;margin:-6px 0 18px}.upload-panel{border:1px solid #d8d1c5;background:#eee9df;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 30px}.upload-panel>div{display:flex;flex-direction:column;gap:5px}.upload-panel strong{font-family:"Lilita One",sans-serif;font-size:19px;font-weight:500}.upload-panel small{font-size:10px;color:#827b70}.compact-heading{margin:25px 0 15px}.compact-heading h2{font-size:25px}.inbox-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.inbox-card{border:1px solid #ddd6ca;background:#eee9df;padding:9px;display:grid;grid-template-columns:76px 1fr 20px;gap:10px;align-items:center;min-width:0}.inbox-card img{width:76px;height:76px;object-fit:cover}.inbox-card>div{display:flex;flex-direction:column;gap:8px;min-width:0}.inbox-card strong{font-family:"Lilita One",sans-serif;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.inbox-card select{width:100%;font-size:10px;background:#f7f4ed;border:1px solid #d3cbbb;padding:7px;color:#5c564c}.remove-photo{border:0;background:none;color:#9b9182;padding:2px}.privacy-note{margin-top:35px;border-top:1px solid #ddd6ca;padding:14px 0;font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.08em;color:#9b9386;line-height:1.7}.book-screen{max-width:850px;margin:0 auto;padding:25px 0 60px}.book-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.book-cover{min-height:720px;background:#e9e1d2;border:1px solid #d7cdbc;padding:30px;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always}.book-cover-top{display:flex;justify-content:space-between;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.15em;color:#726a5d}.book-cover-art{position:relative;min-height:390px;background:linear-gradient(150deg,#e4d4b7,#c2c3a8);display:flex;align-items:center;justify-content:center;overflow:hidden}.cover-sun{position:absolute;width:210px;height:210px;border-radius:50%;background:#e3a06d;right:17%;top:12%;box-shadow:0 0 0 25px #e3a06d22}.cover-palms{position:absolute;left:5%;top:-25px;font-size:190px;color:#445543;transform:rotate(-15deg)}.book-cover-art>span{z-index:2;font-family:"Lilita One",sans-serif;font-size:clamp(35px,7vw,70px);letter-spacing:-.06em;color:#394b3a;border:1px solid #53604c;padding:12px 20px;transform:rotate(-5deg);background:#e9e1d255}.book-cover-bottom h1{font-family:"Lilita One",sans-serif;font-size:42px;line-height:1.05;font-weight:500;margin:0 0 12px;letter-spacing:-.04em}.book-cover-bottom p{font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.13em;color:#82796a}.book-intro{text-align:center;padding:85px 20px 75px;page-break-after:always}.book-intro h2,.chapter-opener h2,.book-ending h2{font-family:"Lilita One",sans-serif;font-size:42px;font-weight:500;letter-spacing:-.04em;margin:20px 0 10px}.book-intro p{font-family:"Lilita One",sans-serif;font-style:italic;color:#82796d;font-size:17px}.book-completion{font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.12em;color:#a45a43;margin-top:30px}.book-chapter{page-break-before:always}.chapter-opener{min-height:370px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-bottom:1px solid #d9d3c7}.chapter-opener>span,.book-entry-number,.book-entry-copy small,.book-ending>span{font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.13em;color:#92897b}.chapter-opener h2{font-size:60px;margin:15px 0 5px}.chapter-opener h2 em,.book-ending h2 em{color:#b45f45}.chapter-opener p{font-family:"Lilita One",sans-serif;font-style:italic;color:#827b70}.book-entry{min-height:540px;padding:34px 0;border-bottom:1px solid #d9d3c7;display:flex;flex-direction:column;gap:15px;page-break-inside:avoid}.book-entry-number span{color:#b45f45}.book-entry>img{width:100%;height:390px;object-fit:contain;background:#e9e4d9}.book-placeholder{height:230px;background:#ebe6dc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#a69d8f}.book-placeholder span{font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.13em}.book-entry-copy h3{font-family:"Lilita One",sans-serif;font-size:27px;font-weight:500;margin:0 0 5px}.book-entry-copy p{font-size:11px;color:#827b70;margin:0 0 9px}.book-ending{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;page-break-before:always}.book-ending h2{font-size:55px;line-height:1.05}.book-ending p{font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.12em;color:#8f877a;margin-top:25px}.book-actions{text-align:center;padding:30px}.book-actions p{font-size:10px;color:#8c8579}
-@media(max-width:650px){.upload-panel{align-items:flex-start;flex-direction:column}.inbox-grid{grid-template-columns:1fr}.inbox-card{grid-template-columns:70px 1fr 20px}.inbox-card img{width:70px;height:70px}.book-cover{min-height:580px;padding:20px}.book-cover-art{min-height:310px}.book-cover-bottom h1{font-size:34px}.book-entry>img{height:280px}.book-entry{min-height:420px}.home-actions{flex-direction:column}.home-actions .secondary-button{justify-content:flex-start}}
-@media print{
- @page{size:A4;margin:16mm}
- body{background:#fff!important;color:#292820!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .app-shell{max-width:none;padding:0}.topbar,.no-print,.book-toolbar,.book-actions{display:none!important}
- .book-screen{max-width:none;padding:0}.book-cover{min-height:265mm;border:0;break-after:page}.book-intro{break-after:page;padding:55mm 15mm}.book-chapter{break-before:page}.chapter-opener{min-height:230mm;break-after:page}.book-entry{min-height:235mm;break-inside:avoid;justify-content:center}.book-entry>img{height:155mm;object-fit:contain}.book-placeholder{height:120mm}.book-ending{min-height:240mm;break-before:page}
+const days = [
+ {id:1,title:"The City",subtitle:"A first impression",intro:"Find the big, unmistakable moments that make this place feel like nowhere else.",challenges:[
+ ["Palm reader","A classic LA palm tree shot.","Look for a single palm against a big open sky. Give it room to breathe."],
+ ["American muscle","An American car you wouldn't see at home.","A parked classic, a huge pickup or something gloriously oversized."],
+ ["Movie still","Something that looks like it belongs in a film.","Frame an ordinary moment as if the opening credits are about to roll."],
+ ["Above it all","A photograph of the city from above.","Find a rooftop, hill, car park or lookout and let the city stretch out."],
+ ["Say it in neon","The most interesting sign you can find.","Old lettering, faded paint, glowing neon. Let the sign do the talking."],
+ ["Dream address","A house you'd love to live in.","Photograph the details that make you imagine living there."],
+ ["Wildflower","Something beautiful growing somewhere unexpected.","A tiny bit of nature in a crack, on a wall or beside the road."],
+ ["Made in America","A photograph with a distinctly American feel.","A diner, gas station, flag, drive-through or wide suburban street."],
+ ["Chasing light","The best use of sunlight you can find.","Look for hard shadows, bright patches and warm late-afternoon light."],
+ ["A passing moment","A stranger captured naturally (respectfully).","A candid-feeling street scene. Keep a respectful distance and avoid intrusive close-ups."]
+ ]},
+ {id:2,title:"The Details",subtitle:"Look a little closer",intro:"Today is about the little things. Slow down, notice the edges and look twice.",challenges:[
+ ["First coffee","The perfect coffee shop photograph.","Capture the atmosphere, not just the cup. Find a little corner of the place."],
+ ["Lunch break","The most photogenic food you eat.","Get close. Notice the colours, textures and light on the table."],
+ ["Wall story","The best piece of street art.","Find a mural, sticker, painted shutter or tiny piece of visual chaos."],
+ ["Come on in","An interesting doorway.","Look for colour, symmetry, worn paint or a doorway with a story."],
+ ["Palm shadows","Shadows cast by palm trees.","Let the shadows become the subject. Try shooting straight down."],
+ ["Unspoken","Something that tells a story without using words.","A left-behind object, an empty chair, a handwritten note. Make us wonder."],
+ ["Colour study","Two colours that look brilliant together.","Compose the frame around a colour pairing you love."],
+ ["Double take","A reflection in a window.","Mix the world outside with something reflected in the glass."],
+ ["Window shopping","The most interesting shopfront.","Find a display, sign or window that makes you stop walking."],
+ ["Nearly missed it","Something you almost walked past.","Your smallest, strangest or most unexpected find of the day."]
+ ]},
+ {id:3,title:"The Feeling",subtitle:"Make it yours",intro:"The last day. Forget the checklist for a minute and make pictures that feel like your trip.",challenges:[
+ ["Album cover","Recreate a photograph you've seen on an album cover.","Borrow the mood or composition of a favourite record sleeve."],
+ ["The Pacific","Capture the Pacific Ocean.","A wide view, a detail of the waves or the edge where sea meets sky."],
+ ["After hours","Take a photograph after dark.","Neon, headlights, lit windows or the quiet of a late-night street."],
+ ["A little piece of home","Something that reminds you of home.","It could be a colour, a familiar object or a feeling. Make the connection yours."],
+ ["New angle","A photograph from an unusual perspective.","Get low, look up, shoot through something or find a surprising viewpoint."],
+ ["Another movie still","A scene that looks like a movie still.","Think about foreground, background and the feeling just before something happens."],
+ ["In good company","A photograph of someone you love (or yourself).","A portrait that feels natural. A smile is optional."],
+ ["Golden memory","Your favourite moment of the trip.","Photograph the moment, object or place you want to remember most."],
+ ["One colour","Take a photograph where one colour dominates.","Build the frame around one colour. Let everything else play a supporting role."],
+ ["The keeper","Your photograph of the entire trip – the one you'd print.","No rules. This is the picture that says Los Angeles to you."]
+ ]}
+];
+const bonus=[["The accidental postcard","Find a view that could be printed on a postcard."],["Tiny details","Photograph something smaller than your palm."],["The long way round","Take a picture down a street you've never walked before."],["A perfect stranger","Find an interesting silhouette."],["Last roll","Take one final picture without looking at the screen."]];
+const DB="la-photo-club-v2", STORE="photos";
+function dbOpen(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:"id"});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+async function allPhotos(){const db=await dbOpen();return new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function putPhoto(p){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(p);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function removePhoto(id){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+const progressKey="la-photo-club-checks-v2";
+function App(){
+ const [screen,setScreen]=useState("home"),[day,setDay]=useState(1),[selected,setSelected]=useState(null);
+ const [night,setNight]=useState(()=>localStorage.getItem("lapc-night-mode")==="true");
+ useEffect(()=>{localStorage.setItem("lapc-night-mode",String(night));},[night]);
+ const [photos,setPhotos]=useState([]),[checks,setChecks]=useState(()=>{try{return JSON.parse(localStorage.getItem(progressKey)||"{}")}catch{return {}}});
+ const [toast,setToast]=useState(""),[lightbox,setLightbox]=useState(null),[urls,setUrls]=useState({});
+ const [bookTitle,setBookTitle]=useState("Los Angeles — A Photo Journal");
+ const [uploadTarget,setUploadTarget]=useState(null);
+ const picker=useRef(null),bulkPicker=useRef(null);
+ useEffect(()=>{allPhotos().then(setPhotos).catch(()=>notify("Photo storage isn't available in this browser."));},[]);
+ useEffect(()=>{localStorage.setItem(progressKey,JSON.stringify(checks));},[checks]);
+ useEffect(()=>{const u={};photos.forEach(p=>u[p.id]=URL.createObjectURL(p.blob));setUrls(u);return()=>Object.values(u).forEach(URL.revokeObjectURL);},[photos]);
+ const notify=(s)=>{setToast(s);setTimeout(()=>setToast(""),2600)};
+ const count=Object.values(checks).filter(Boolean).length, total=30;
+ const challengeId=(d,i)=>`${d}-${i}`;
+ const findPhoto=(id)=>photos.find(p=>p.challengeId===id);
+ const done=(id)=>!!checks[id]||!!findPhoto(id);
+ const setDone=(id,v)=>setChecks(p=>({...p,[id]:v}));
+ const openChallenge=(d,i)=>{setSelected({d,i,id:challengeId(d,i)});setDay(d);setScreen("challenge");};
+ const chooseFile=(target)=>{setUploadTarget(target);picker.current?.click();};
+ const onSingle=async(e)=>{const f=e.target.files?.[0];if(!f||!uploadTarget)return;const old=findPhoto(uploadTarget.id);if(old)await removePhoto(old.id);const p={id:`${uploadTarget.id}-${Date.now()}`,challengeId:uploadTarget.id,day:uploadTarget.day,title:uploadTarget.title,blob:f,created:Date.now()};await putPhoto(p);setPhotos(await allPhotos());setDone(uploadTarget.id,true);setUploadTarget(null);e.target.value="";notify("Photograph added to your journal.");};
+ const onBulk=async(e)=>{const fs=Array.from(e.target.files||[]);if(!fs.length)return;for(const f of fs){await putPhoto({id:`inbox-${Date.now()}-${Math.random().toString(36).slice(2)}`,challengeId:null,day:null,title:f.name,blob:f,created:Date.now()});}setPhotos(await allPhotos());e.target.value="";notify(`${fs.length} photo${fs.length===1?"":"s"} added to your photo inbox.`);};
+ const assign=async(photo,id)=>{const [d,i]=id.split("-").map(Number);const old=findPhoto(id);if(old)await removePhoto(old.id);const next={...photo,challengeId:id,day:d,title:days[d-1].challenges[i][0]};await putPhoto(next);setPhotos(await allPhotos());setDone(id,true);notify("Photo matched to its challenge.");};
+ const del=async(p)=>{await removePhoto(p.id);setPhotos(await allPhotos());setLightbox(null);notify("Photograph removed.");};
+ const mapped=photos.filter(p=>p.challengeId),inbox=photos.filter(p=>!p.challengeId);
+ const percent=Math.round(count/total*100);
+ const startPrint=()=>{setScreen("book");setTimeout(()=>window.print(),500);};
+ const bookPages=days.flatMap(d=>d.challenges.map((c,i)=>({d,i,c,p:findPhoto(challengeId(d.id,i))})));
+ return <div className={`app-shell ${night?"night-mode":""}`}>
+  <input ref={picker} className="hidden-input" type="file" accept="image/*" onChange={onSingle}/>
+  <input ref={bulkPicker} className="hidden-input" type="file" accept="image/*" multiple onChange={onBulk}/>
+  <header className="topbar no-print"><button className="brand" onClick={()=>setScreen("home")}><span className="brand-mark">LA<span>•</span>PC</span><span className="brand-name">PHOTO CLUB</span></button><div className="top-meta"><span className="live-dot"/> LOS ANGELES <span className="meta-divider">/</span> VOL. 01</div><button className="theme-toggle" onClick={()=>setNight(v=>!v)} aria-label={night?"Switch to day mode":"Switch to night mode"} title={night?"Switch to day mode":"Switch to night mode"}>{night?<Sun size={17}/>:<Moon size={17}/>}<span>{night?"DAY MODE":"NIGHT MODE"}</span></button></header>
+  {screen==="home"&&<main>
+   <section className="hero"><div className="hero-copy"><h1>Georgia’s<br/><em>LA adventure.</em></h1><p className="hero-desc">Thirty little things to find, frame and keep. Take the pictures on your new camera. Upload them when you're home. Make a book of it all.</p><button className="primary-button" onClick={()=>setScreen("hunt")}>Explore the challenges <ArrowUpRight size={17}/></button></div><div className="hero-art"><div className="sun-disc"/><div className="palm palm-one">♧</div><div className="palm palm-two">♧</div><div className="road-lines"/><div className="hero-stamp"><span>THE</span><strong>LOS<br/>ANGELES</strong><span>PHOTO DIARY</span></div></div></section>
+   <section className="progress-section"><div className="section-heading"><div><span className="eyebrow">YOUR PHOTO JOURNAL</span><h2>The trip, in frames.</h2></div><span className="progress-number">{String(count).padStart(2,"0")}<small> / 30</small></span></div><div className="progress-track"><div style={{width:`${percent}%`}}/></div><div className="progress-caption"><span>{count?`${count} little moments collected.`:"Your first frame is waiting."}</span><span>{percent}% COMPLETE</span></div><div className="day-cards">{days.map(d=><button key={d.id} className={`day-card ${["terracotta","olive","blue"][d.id-1]}`} onClick={()=>{setDay(d.id);setScreen("hunt")}}><div className="day-card-top"><span>{d.title.toUpperCase()}</span><span>{d.challenges.filter((_,i)=>done(challengeId(d.id,i))).length}/10</span></div><div className="day-card-title">{d.title}</div><div className="day-card-sub">{d.subtitle}</div><div className="mini-track"><i style={{width:`${d.challenges.filter((_,i)=>done(challengeId(d.id,i))).length*10}%`}}/></div><span className="card-arrow"><ArrowUpRight size={16}/></span></button>)}</div></section>
+   
+   <section className="home-finish"><div><span className="eyebrow">WHEN THE ADVENTURE IS OVER</span><h2>Back from the big wide world?</h2><p>Once you have finished exploring and ticking off your prompts, bring your camera-roll photos here and build your journal.</p></div><button className="primary-button" onClick={()=>setScreen("gallery")}>I’m done — add my photos <ArrowUpRight size={16}/></button><button className="secondary-button" onClick={()=>setScreen("book")}><BookOpen size={16}/> Preview your photo book <ArrowUpRight size={15}/></button></section>
+   <footer className="footer"><span>LA PHOTO CLUB © 2026</span><span>THIRTY FRAMES. ONE LITTLE BOOK.</span></footer>
+  </main>}
+  {screen==="hunt"&&<main className="inner-page"><button className="back-link" onClick={()=>setScreen("home")}><ChevronLeft size={16}/> THE JOURNAL</button><div className="page-intro"><span className="eyebrow">FIELD GUIDE</span><h1>{days[day-1].title}<em>.</em></h1><p>{days[day-1].intro}</p></div><div className="day-switch">{days.map(d=><button className={day===d.id?"selected":""} key={d.id} onClick={()=>setDay(d.id)}>{d.title.toUpperCase()}</button>)}</div><div className="challenge-list">{days[day-1].challenges.map((c,i)=>{const id=challengeId(day,i),p=findPhoto(id);return <div className="challenge-row" key={id}><span className="challenge-index">{String(i+1).padStart(2,"0")}</span><button className="challenge-main" onClick={()=>openChallenge(day,i)}><strong>{c[0]}</strong><small>{c[1]}</small></button><label className="hunt-checkbox" aria-label={`Mark ${c[0]} as done`}><input type="checkbox" checked={!!checks[id]} onChange={e=>setDone(id,e.target.checked)}/><span className="check-box">{checks[id]&&<Check size={14}/>}</span></label></div>})}</div><div className="day-bottom"><span>{days[day-1].challenges.filter((_,i)=>done(challengeId(day,i))).length} OF 10 COLLECTED</span><span>TAKE THEM ON YOUR CAMERA</span></div></main>}
+  {screen==="challenge"&&selected&&(()=>{const d=days[selected.d-1],c=d.challenges[selected.i],p=findPhoto(selected.id);return <main className="inner-page challenge-detail"><button className="back-link" onClick={()=>setScreen("hunt")}><ChevronLeft size={16}/> {days[selected.d-1].title.toUpperCase()} CHALLENGES</button><div className="detail-number">FRAME {String(selected.i+1).padStart(2,"0")} </div><h1>{c[0]}<em>.</em></h1><p className="detail-prompt">{c[1]}</p><p className="detail-tip">{c[2]}</p><div className="photo-stage">{p&&urls[p.id]?<img src={urls[p.id]} alt={c[0]} onClick={()=>setLightbox(p)}/>:<div className="empty-photo"><ImageIcon size={35}/><span>YOUR FRAME GOES HERE</span><small>Take it on your camera. Add it when you're home.</small></div>}</div><button className={`complete-toggle ${done(selected.id)?"checked":""}`} onClick={()=>setDone(selected.id,!checks[selected.id])}><span className="check-box">{done(selected.id)&&<Check size={14}/>}</span>{done(selected.id)?"Marked as collected":"Mark as collected"}<span className="manual-note">PHOTO OPTIONAL</span></button><div className="detail-nav"><button disabled={selected.i===0} onClick={()=>openChallenge(selected.d,selected.i-1)}><ChevronLeft size={16}/> PREVIOUS</button><button disabled={selected.i===9} onClick={()=>openChallenge(selected.d,selected.i+1)}>NEXT FRAME <ChevronRight size={16}/></button></div></main>})()}
+  {screen==="gallery"&&<main className="inner-page gallery-page"><button className="back-link" onClick={()=>setScreen("home")}><ChevronLeft size={16}/> THE JOURNAL</button><div className="page-intro"><span className="eyebrow">YOUR CAMERA-ROLL IMPORT</span><h1>The photo desk<em>.</em></h1><p>Move the pictures from your camera to your phone, then bring them in here. Add a whole batch at once, and match each image to a challenge.</p></div><div className="upload-panel"><div><strong>Import from your phone</strong><small>Select one or more images from your camera roll.</small></div><button className="primary-button" onClick={()=>bulkPicker.current?.click()}><Upload size={16}/> Choose photos</button></div>{inbox.length>0&&<><div className="section-heading compact-heading"><div><span className="eyebrow">READY TO FILE</span><h2>Unassigned photographs</h2></div><span className="progress-number">{inbox.length}</span></div><div className="inbox-grid">{inbox.map(p=><div className="inbox-card" key={p.id}><img src={urls[p.id]} alt={p.title}/><div><strong>{p.title}</strong><select defaultValue="" onChange={e=>e.target.value&&assign(p,e.target.value)}><option value="">Choose a challenge…</option>{days.map(d=><optgroup label={`Day ${d.id} — ${d.title}`}>{d.challenges.map((c,i)=><option value={challengeId(d.id,i)}>{c[0]}</option>)}</optgroup>)}</select></div><button className="remove-photo" onClick={()=>del(p)} aria-label="Delete photo"><X size={15}/></button></div>)}</div></>}{mapped.length>0&&<><div className="section-heading compact-heading"><div><span className="eyebrow">YOUR COLLECTION</span><h2>Filed photographs</h2></div><span className="progress-number">{mapped.length}</span></div><div className="gallery-grid">{mapped.map(p=><button className="gallery-photo" key={p.id} onClick={()=>setLightbox(p)}><img src={urls[p.id]} alt={p.title}/><span>{days[p.day-1].title.toUpperCase()} · {p.title}</span></button>)}</div></>}{photos.length===0&&<div className="gallery-empty"><ImageIcon size={34}/><strong>Your photo desk is ready.</strong><span>Import the photos from your camera roll when you're home.</span></div>}<div className="privacy-note">PHOTOS ARE CURRENTLY STORED IN THIS BROWSER ON THIS DEVICE. CLOUD BACKUP WILL BE CONFIGURED BEFORE THE FINAL DEPLOYMENT.</div></main>}
+  {screen==="book"&&<main className="book-screen"><div className="book-toolbar no-print"><button className="back-link" onClick={()=>setScreen("home")}><ChevronLeft size={16}/> THE JOURNAL</button><div><button className="secondary-button" onClick={()=>window.print()}><Printer size={16}/> Print / Save PDF</button></div></div><section className="book-cover"><div className="book-cover-top">LA PHOTO CLUB <span>VOL. 01</span></div><div className="book-cover-art"><div className="cover-sun"/><div className="cover-palms">♧ ♧</div><span>LOS ANGELES</span></div><div className="book-cover-bottom"><h1>{bookTitle}</h1><p>THIRTY FRAMES · THREE DAYS · ONE LITTLE ADVENTURE</p></div></section><div className="book-intro"><span className="eyebrow">A PERSONAL PHOTO JOURNAL</span><h2>Los Angeles, through her lens.</h2><p>Thirty prompts. Three days. A collection of moments, details and unexpected discoveries.</p><div className="book-completion">{mapped.length} OF 30 PHOTOGRAPHS UPLOADED</div></div>{days.map(d=><section className="book-chapter" key={d.id}><div className="chapter-opener"><span>{d.title.toUpperCase()}</span><h2>{d.title}<em>.</em></h2><p>{d.subtitle}</p></div>{d.challenges.map((c,i)=>{const p=findPhoto(challengeId(d.id,i));return <article className={`book-entry ${p?"has-photo":""}`} key={i}><div className="book-entry-number">0{String(i+1).padStart(2,"0")}</div>{p&&urls[p.id]?<img src={urls[p.id]} alt={c[0]}/>:<div className="book-placeholder"><ImageIcon size={25}/><span>PHOTOGRAPH NOT ADDED</span></div>}<div className="book-entry-copy"><h3>{c[0]}</h3><p>{c[1]}</p>{p&&<small>LOS ANGELES · DAY 0{d.id}</small>}</div></article>})}</section>)}<section className="book-ending"><span>THE END — OR JUST THE BEGINNING</span><h2>Keep looking.<br/><em>Keep collecting.</em></h2><p>Los Angeles · LA Photo Club · 2026</p></section><div className="book-actions no-print"><button className="primary-button" onClick={()=>window.print()}><Download size={16}/> Download print-ready PDF</button><p>Use your browser's print dialog and choose “Save as PDF”. For best results, enable background graphics.</p></div></main>}
+  {lightbox&&<div className="modal-backdrop no-print" onClick={()=>setLightbox(null)}><div className="lightbox" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setLightbox(null)}><X/></button><img src={urls[lightbox.id]} alt={lightbox.title}/><div className="lightbox-caption"><div><span>{lightbox.day?days[lightbox.day-1].title.toUpperCase():""}</span><strong>{lightbox.title}</strong></div><button onClick={()=>del(lightbox)}><X size={15}/> REMOVE</button></div></div></div>}
+  <button className="bonus-fab no-print" onClick={()=>setScreen("book")}><BookOpen size={16}/><span>PHOTO BOOK</span></button>{toast&&<div className="toast no-print"><Check size={15}/>{toast}</div>}
+ </div>;
 }
+createRoot(document.getElementById("root")).render(<App/>);
 
 
-/* Checklist-first home finish and challenge checkboxes */
-.hunt-checkbox{display:flex;align-items:center;justify-content:center;cursor:pointer;padding:5px;position:relative}
-.hunt-checkbox input{position:absolute;opacity:0;width:1px;height:1px}
-.hunt-checkbox .check-box{width:23px;height:23px;border:1px solid #bdb5a7;background:#f8f5ee;color:#fff;display:flex;align-items:center;justify-content:center;transition:background .18s,border-color .18s}
-.hunt-checkbox input:checked+.check-box{background:#778265;border-color:#778265}
-.hunt-checkbox input:focus-visible+.check-box{outline:2px solid #b45f45;outline-offset:3px}
-.home-finish{margin:42px 0 28px;padding:30px;border:1px solid #d9d3c7;background:#eee9df;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.home-finish>div{flex:1 1 280px}
-.home-finish h2{font-family:"Lilita One",sans-serif;font-size:28px;font-weight:500;letter-spacing:-.04em;margin:12px 0 7px}
-.home-finish p{font-size:12px;line-height:1.7;color:#777164;margin:0;max-width:420px}
-.home-finish .primary-button,.home-finish .secondary-button{white-space:nowrap}
-@media(max-width:650px){.home-finish{align-items:flex-start;flex-direction:column;padding:22px}.home-finish .primary-button,.home-finish .secondary-button{width:100%;justify-content:space-between}}
-
-
-/* Persistent editorial night mode */
-.theme-toggle{border:1px solid #d8d1c5;background:transparent;color:#777164;min-height:38px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.08em}
-.theme-toggle:hover{border-color:#b45f45;color:#b45f45}
-.topbar{gap:14px}
-.night-mode{background:#201f1c;color:#e9e2d5;color-scheme:dark}
-body:has(.night-mode){background:#201f1c}
-.night-mode .topbar,.night-mode .challenge-row,.night-mode .day-bottom,.night-mode .book-entry,.night-mode .book-intro{border-color:#45423b}
-.night-mode .top-meta,.night-mode .eyebrow,.night-mode .progress-caption,.night-mode .footer,.night-mode .detail-number,.night-mode .day-bottom,.night-mode .challenge-index,.night-mode .manual-note,.night-mode .back-link,.night-mode .day-switch button,.night-mode .lightbox-caption>div>span{color:#aaa18f}
-.night-mode .brand-name{border-color:#555044}
-.night-mode .icon-button,.night-mode .theme-toggle,.night-mode .day-switch button,.night-mode .secondary-button,.night-mode .text-button{background:transparent;border-color:#514c42;color:#ddd4c4}
-.night-mode .hero-desc,.night-mode .page-intro p,.night-mode .detail-prompt,.night-mode .detail-tip,.night-mode .home-finish p,.night-mode .book-intro p,.night-mode .book-entry-copy p{color:#b8b0a1}
-.night-mode .progress-track,.night-mode .mini-track{background:#49453c}
-.night-mode .day-card{filter:brightness(.78) saturate(.8)}
-.night-mode .challenge-main small,.night-mode .challenge-status{color:#aaa18f}
-.night-mode .hunt-checkbox .check-box,.night-mode .complete-toggle .check-box{background:#302e29;border-color:#777061}
-.night-mode .home-finish,.night-mode .upload-panel,.night-mode .gallery-empty,.night-mode .privacy-note{background:#2b2924;border-color:#514c42;color:#e9e2d5}
-.night-mode .upload-panel small,.night-mode .gallery-empty span{color:#b8b0a1}
-.night-mode .inbox-card,.night-mode .book-placeholder,.night-mode .empty-photo{background:#2b2924;border-color:#514c42;color:#c9c0b0}
-.night-mode .inbox-card select{background:#201f1c;color:#e9e2d5;border-color:#514c42}
-.night-mode .book-cover{background:#29271f;color:#eee5d4}
-.night-mode .book-cover-art{filter:brightness(.78)}
-.night-mode .book-ending{background:#29271f;color:#eee5d4}
-.night-mode .lightbox{background:#29271f;color:#eee5d4}
-.night-mode .modal-backdrop{background:rgba(0,0,0,.82)}
-.night-mode .bonus-fab{background:#d1c5ad;color:#24221e}
-.night-mode .footer{border-color:#45423b}
-.night-mode .challenge-row{background:transparent}
-@media(max-width:650px){.theme-toggle{padding:0 9px}.theme-toggle span{display:none}.topbar{gap:8px}}
-
-/* Keep the three theme-card arrows consistently positioned and clear of the progress bar. */
-.day-card{padding-right:42px}
-.day-card .card-arrow{right:14px;bottom:14px;display:flex;align-items:center;justify-content:center;width:20px;height:20px}
-.day-card .mini-track{max-width:calc(100% - 28px)}
-
-/* Playful, rounded retro display typography */
-.hero h1,.page-intro h1,.challenge-detail h1,.section-heading h2,
-.day-card-title,.challenge-main strong,.home-finish h2,.book-cover-bottom h1,
-.book-intro h2,.chapter-opener h2,.book-ending h2,.book-entry-copy h3,
-.bonus-modal h2,.lightbox-caption strong,.gallery-empty strong,
-.brand-mark,.hero-stamp strong,.quote-strip p{
-  font-family:"Lilita One",sans-serif;
-  font-weight:400;
-}
-
-/* California summer colour refresh */
-:root{color:#172b55;background:#fff3dc}
-body{background:#fff3dc;color:#172b55}
-.app-shell{background:#fff3dc}
-.topbar{border-color:#e7cda8}
-.brand-mark,.hero h1,.page-intro h1,.challenge-detail h1,
-.section-heading h2,.day-card-title,.challenge-main strong,
-.home-finish h2,.book-cover-bottom h1,.book-intro h2,
-.chapter-opener h2,.book-ending h2,.book-entry-copy h3,
-.bonus-modal h2,.lightbox-caption strong,.gallery-empty strong,
-.hero-stamp strong,.quote-strip p{
- font-family:"Lilita One",sans-serif;font-weight:400;letter-spacing:-.025em
-}
-.hero h1,.page-intro h1,.challenge-detail h1{color:#17366f}
-.hero h1 em,.page-intro h1 em,.challenge-detail h1 em{color:#f05b35}
-.hero-art{background:linear-gradient(155deg,#56b8dc 0%,#8bd0df 48%,#f8b66e 100%)}
-.sun-disc{background:#ffca35;box-shadow:0 0 0 20px #ffca3526,0 0 0 40px #ffca3518}
-.palm{color:#174e48}
-.road-lines{background:#f0784e}
-.hero-stamp{color:#17366f;border-color:#17366f;background:#fff3dc55}
-.primary-button{background:#f05b35;color:#fff8e9;border-radius:5px;box-shadow:0 4px 0 #bd3f28}
-.primary-button:hover{background:#d94829}
-.secondary-button{border-color:#17366f;color:#17366f;border-radius:5px}
-.progress-section{border-color:#edcf9f}
-.progress-track{background:#f3d8a9}
-.progress-track>div{background:#f05b35}
-.progress-number{color:#ed5636}
-.day-card{border:2px solid #17366f;border-radius:10px;box-shadow:4px 5px 0 #17366f}
-.day-card.terracotta{background:#ff7657;color:#fff8e9}
-.day-card.olive{background:#ffd447;color:#17366f}
-.day-card.blue{background:#f28ab0;color:#17366f}
-.day-card-top,.day-card-sub{color:inherit;opacity:.82}
-.day-card-title{font-size:29px}
-.card-arrow{color:inherit}
-.mini-track{background:#ffffff70}
-.mini-track i{background:#17366f}
-.home-finish{background:#ffdc62;border:2px solid #17366f;border-radius:12px;box-shadow:5px 5px 0 #17366f}
-.home-finish p{color:#34466c}
-.challenge-row{border-color:#edcf9f}
-.challenge-main strong{color:#17366f}
-.challenge-main small,.page-intro p,.hero-desc,.detail-tip{color:#626b78}
-.day-switch{border-color:#edcf9f}
-.day-switch button.selected{color:#ed5636}
-.day-switch button.selected:after{background:#ed5636}
-.hunt-checkbox input:checked+.check-box{background:#f05b35;border-color:#f05b35}
-.footer{color:#777d87}
-.theme-toggle{border-color:#17366f;color:#17366f;border-radius:20px}
-.night-mode{background:#17233e;color:#fff0d8}
-.night-mode .app-shell{background:#17233e}
-.night-mode .day-card{filter:none}
-.night-mode .day-card.terracotta{background:#e85e43}
-.night-mode .day-card.olive{background:#e7bd32;color:#17233e}
-.night-mode .day-card.blue{background:#dc78a0;color:#17233e}
-.night-mode .home-finish{background:#273b62;border-color:#f2c94c;box-shadow:5px 5px 0 #f2c94c}
-.night-mode .home-finish p{color:#e7dcc8}
-.night-mode .hero h1,.night-mode .page-intro h1,.night-mode .challenge-detail h1,
-.night-mode .challenge-main strong{color:#fff0d8}
-.night-mode .hero h1 em,.night-mode .page-intro h1 em,.night-mode .challenge-detail h1 em{color:#ff8665}
-@media(max-width:760px){.day-card-title{font-size:23px}}
-
-
-/* Reliable print/PDF layout: avoid blank chapter pages and clipped entries */
+/* PDF: one self-contained page per prompt, with its caption directly below */
 @media print {
-  @page { size: A4; margin: 12mm; }
-  html, body { margin:0!important; padding:0!important; background:#fff!important; }
-  body { -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
-  .app-shell { width:100%!important; max-width:none!important; padding:0!important; margin:0!important; }
-  .book-screen { width:100%!important; max-width:none!important; padding:0!important; margin:0!important; }
-  .book-cover { min-height:0!important; height:273mm!important; box-sizing:border-box!important; break-after:page!important; page-break-after:always!important; }
-  .book-intro { min-height:0!important; height:273mm!important; box-sizing:border-box!important; display:flex!important; flex-direction:column!important; justify-content:center!important; break-after:page!important; page-break-after:always!important; }
-  .book-chapter { break-before:auto!important; page-break-before:auto!important; }
-  .chapter-opener { min-height:0!important; height:273mm!important; box-sizing:border-box!important; display:flex!important; flex-direction:column!important; justify-content:center!important; break-after:page!important; page-break-after:always!important; }
-  .book-entry { min-height:0!important; height:273mm!important; box-sizing:border-box!important; display:flex!important; flex-direction:column!important; justify-content:center!important; break-inside:avoid!important; page-break-inside:avoid!important; break-after:page!important; page-break-after:always!important; overflow:hidden!important; }
-  .book-entry>img { display:block!important; width:100%!important; height:190mm!important; max-height:190mm!important; object-fit:contain!important; flex:0 0 auto!important; }
-  .book-placeholder { width:100%!important; height:190mm!important; flex:0 0 auto!important; }
-  .book-entry-copy { flex:0 0 auto!important; padding:8mm 0 0!important; }
-  .book-ending { min-height:0!important; height:273mm!important; box-sizing:border-box!important; display:flex!important; flex-direction:column!important; justify-content:center!important; break-before:auto!important; page-break-before:auto!important; }
-  .no-print,.topbar,.book-toolbar,.book-actions { display:none!important; }
-}
-
-
-/* Final PDF pagination correction: keep each prompt's image and caption together */
-@media print {
-  @page { size:A4; margin:10mm; }
-  .book-screen,.book-chapter { width:100%!important; max-width:none!important; margin:0!important; padding:0!important; }
-  .book-cover { height:277mm!important; min-height:0!important; box-sizing:border-box!important; break-after:page!important; page-break-after:always!important; }
-  .book-intro { height:277mm!important; min-height:0!important; box-sizing:border-box!important; padding:15mm!important; break-after:page!important; page-break-after:always!important; }
-  .book-chapter { break-before:auto!important; page-break-before:auto!important; }
-  .chapter-opener { height:277mm!important; min-height:0!important; box-sizing:border-box!important; break-after:page!important; page-break-after:always!important; }
-  .book-entry {
-    height:auto!important; min-height:0!important; max-height:none!important;
-    box-sizing:border-box!important; padding:8mm 0!important; margin:0!important;
-    display:flex!important; flex-direction:column!important; gap:5mm!important;
-    overflow:visible!important; break-inside:avoid!important; page-break-inside:avoid!important;
-    break-after:page!important; page-break-after:always!important;
-  }
-  .book-entry-number { flex:0 0 auto!important; margin:0!important; }
-  .book-entry>img { width:100%!important; height:150mm!important; max-height:150mm!important; min-height:0!important; object-fit:contain!important; flex:0 0 auto!important; }
-  .book-placeholder { width:100%!important; height:150mm!important; min-height:0!important; flex:0 0 auto!important; }
-  .book-entry-copy { flex:0 0 auto!important; padding:0!important; margin:0!important; }
-  .book-entry-copy h3 { margin:0 0 3mm!important; font-size:22pt!important; }
-  .book-ending { height:277mm!important; min-height:0!important; box-sizing:border-box!important; break-before:auto!important; page-break-before:auto!important; }
-  .no-print,.topbar,.book-toolbar,.book-actions { display:none!important; }
+ @page { size:A4; margin:10mm; }
+ html,body { margin:0!important; padding:0!important; }
+ .book-screen { width:100%!important; max-width:none!important; margin:0!important; padding:0!important; }
+ .book-cover { height:277mm!important; min-height:0!important; box-sizing:border-box!important; break-after:page!important; page-break-after:always!important; }
+ .book-intro { height:277mm!important; min-height:0!important; box-sizing:border-box!important; padding:18mm!important; break-after:page!important; page-break-after:always!important; }
+ .book-chapter { display:contents!important; break-before:auto!important; page-break-before:auto!important; }
+ .chapter-opener { height:277mm!important; min-height:0!important; box-sizing:border-box!important; break-after:page!important; page-break-after:always!important; }
+ .book-entry { display:flex!important; flex-direction:column!important; justify-content:flex-start!important; gap:4mm!important; width:100%!important; height:257mm!important; min-height:0!important; max-height:257mm!important; margin:0!important; padding:4mm 0!important; box-sizing:border-box!important; overflow:hidden!important; break-inside:avoid!important; page-break-inside:avoid!important; break-after:page!important; page-break-after:always!important; }
+ .book-entry-number { flex:0 0 auto!important; margin:0!important; }
+ .book-entry>img,.book-placeholder { display:flex!important; width:100%!important; height:165mm!important; max-height:165mm!important; min-height:165mm!important; flex:0 0 165mm!important; object-fit:contain!important; }
+ .book-entry-copy { flex:0 0 auto!important; margin:0!important; padding:0!important; }
+ .book-entry-copy h3 { margin:0 0 2mm!important; font-size:20pt!important; }
+ .book-entry-copy p { margin:0 0 2mm!important; font-size:10pt!important; }
+ .book-ending { height:277mm!important; min-height:0!important; box-sizing:border-box!important; break-before:auto!important; page-break-before:auto!important; }
+ .no-print,.topbar,.book-toolbar,.book-actions { display:none!important; }
 }
