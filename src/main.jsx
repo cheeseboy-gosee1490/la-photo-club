@@ -49,7 +49,9 @@ async function putPhoto(p){const db=await dbOpen();return new Promise((res,rej)=
 async function removePhoto(id){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
 const progressKey="la-photo-club-checks-v2";
 function App(){
- const [screen,setScreen]=useState("home"),[day,setDay]=useState(1),[selected,setSelected]=useState(null);\n const [night,setNight]=useState(()=>localStorage.getItem("lapc-night-mode")==="true");\n useEffect(()=>{localStorage.setItem("lapc-night-mode",String(night));},[night]);
+ const [screen,setScreen]=useState("home"),[day,setDay]=useState(1),[selected,setSelected]=useState(null);
+ const [night,setNight]=useState(()=>localStorage.getItem("lapc-night-mode")==="true");
+ useEffect(()=>{localStorage.setItem("lapc-night-mode",String(night));},[night]);
  const [photos,setPhotos]=useState([]),[checks,setChecks]=useState(()=>{try{return JSON.parse(localStorage.getItem(progressKey)||"{}")}catch{return {}}});
  const [toast,setToast]=useState(""),[lightbox,setLightbox]=useState(null),[urls,setUrls]=useState({});
  const [bookTitle,setBookTitle]=useState("Los Angeles — A Photo Journal");
