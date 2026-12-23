@@ -186,3 +186,42 @@ body{background:#fff3dc;color:#172b55}
     break-before:auto!important; page-break-before:auto!important;
   }
 }
+
+
+/* iOS Safari-safe A4 pagination: leave generous room inside each printable page. */
+@media print {
+  @page { size:A4 portrait; margin:10mm; }
+  html,body,#root { margin:0!important; padding:0!important; width:100%!important; }
+  body { -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
+  .app-shell,.book-screen { width:100%!important; max-width:none!important; margin:0!important; padding:0!important; }
+  .topbar,.no-print,.book-toolbar,.book-actions,.bonus-fab { display:none!important; }
+  .book-cover,.book-intro,.chapter-opener,.book-ending {
+    width:100%!important; height:250mm!important; min-height:0!important;
+    max-height:250mm!important; box-sizing:border-box!important; overflow:hidden!important;
+    break-inside:avoid!important; page-break-inside:avoid!important;
+  }
+  .book-cover { display:flex!important; flex-direction:column!important; justify-content:space-between!important; break-after:page!important; page-break-after:always!important; }
+  .book-cover-art { flex:1 1 auto!important; min-height:0!important; }
+  .book-intro { display:flex!important; flex-direction:column!important; justify-content:center!important; break-after:page!important; page-break-after:always!important; }
+  .book-chapter { display:block!important; break-before:page!important; page-break-before:always!important; }
+  .chapter-opener { display:flex!important; flex-direction:column!important; justify-content:center!important; break-after:page!important; page-break-after:always!important; }
+  .book-entry {
+    display:flex!important; flex-direction:column!important; justify-content:flex-start!important;
+    align-items:stretch!important; gap:3mm!important;
+    width:100%!important; height:250mm!important; min-height:0!important; max-height:250mm!important;
+    margin:0!important; padding:3mm 0!important; box-sizing:border-box!important; overflow:hidden!important;
+    break-inside:avoid!important; page-break-inside:avoid!important;
+    break-after:page!important; page-break-after:always!important;
+  }
+  .book-entry-number { display:block!important; flex:0 0 8mm!important; height:8mm!important; margin:0!important; padding:0!important; }
+  .book-entry>img,.book-entry>.book-placeholder {
+    display:flex!important; flex:0 0 155mm!important; width:100%!important;
+    height:155mm!important; min-height:155mm!important; max-height:155mm!important;
+    object-fit:contain!important; object-position:center!important; overflow:hidden!important;
+  }
+  .book-entry-copy { display:block!important; flex:0 0 auto!important; min-height:0!important; margin:0!important; padding:0!important; overflow:hidden!important; }
+  .book-entry-copy h3 { margin:0 0 2mm!important; font-size:21pt!important; line-height:1.1!important; }
+  .book-entry-copy p { margin:0 0 2mm!important; font-size:10pt!important; line-height:1.3!important; }
+  .book-entry-copy small { display:block!important; margin-top:1mm!important; }
+  .book-ending { display:flex!important; flex-direction:column!important; justify-content:center!important; }
+}
