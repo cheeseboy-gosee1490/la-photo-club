@@ -150,3 +150,28 @@ body{background:#fff3dc;color:#172b55}
   .book-ending { min-height:0!important; height:273mm!important; box-sizing:border-box!important; display:flex!important; flex-direction:column!important; justify-content:center!important; break-before:auto!important; page-break-before:auto!important; }
   .no-print,.topbar,.book-toolbar,.book-actions { display:none!important; }
 }
+
+
+/* Final PDF pagination correction: keep each prompt's image and caption together */
+@media print {
+  @page { size:A4; margin:10mm; }
+  .book-screen,.book-chapter { width:100%!important; max-width:none!important; margin:0!important; padding:0!important; }
+  .book-cover { height:277mm!important; min-height:0!important; box-sizing:border-box!important; break-after:page!important; page-break-after:always!important; }
+  .book-intro { height:277mm!important; min-height:0!important; box-sizing:border-box!important; padding:15mm!important; break-after:page!important; page-break-after:always!important; }
+  .book-chapter { break-before:auto!important; page-break-before:auto!important; }
+  .chapter-opener { height:277mm!important; min-height:0!important; box-sizing:border-box!important; break-after:page!important; page-break-after:always!important; }
+  .book-entry {
+    height:auto!important; min-height:0!important; max-height:none!important;
+    box-sizing:border-box!important; padding:8mm 0!important; margin:0!important;
+    display:flex!important; flex-direction:column!important; gap:5mm!important;
+    overflow:visible!important; break-inside:avoid!important; page-break-inside:avoid!important;
+    break-after:page!important; page-break-after:always!important;
+  }
+  .book-entry-number { flex:0 0 auto!important; margin:0!important; }
+  .book-entry>img { width:100%!important; height:150mm!important; max-height:150mm!important; min-height:0!important; object-fit:contain!important; flex:0 0 auto!important; }
+  .book-placeholder { width:100%!important; height:150mm!important; min-height:0!important; flex:0 0 auto!important; }
+  .book-entry-copy { flex:0 0 auto!important; padding:0!important; margin:0!important; }
+  .book-entry-copy h3 { margin:0 0 3mm!important; font-size:22pt!important; }
+  .book-ending { height:277mm!important; min-height:0!important; box-sizing:border-box!important; break-before:auto!important; page-break-before:auto!important; }
+  .no-print,.topbar,.book-toolbar,.book-actions { display:none!important; }
+}
