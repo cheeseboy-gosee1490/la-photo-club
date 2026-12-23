@@ -55,3 +55,8 @@ body:has(.night-mode){background:#201f1c}
 .night-mode .footer{border-color:#45423b}
 .night-mode .challenge-row{background:transparent}
 @media(max-width:650px){.theme-toggle{padding:0 9px}.theme-toggle span{display:none}.topbar{gap:8px}}
+
+/* Keep the three theme-card arrows consistently positioned and clear of the progress bar. */
+.day-card{padding-right:42px}
+.day-card .card-arrow{right:14px;bottom:14px;display:flex;align-items:center;justify-content:center;width:20px;height:20px}
+.day-card .mini-track{max-width:calc(100% - 28px)}
