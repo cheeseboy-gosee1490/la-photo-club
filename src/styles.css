@@ -130,3 +130,59 @@ body{background:#fff3dc;color:#172b55}
 .night-mode .challenge-main strong{color:#fff0d8}
 .night-mode .hero h1 em,.night-mode .page-intro h1 em,.night-mode .challenge-detail h1 em{color:#ff8665}
 @media(max-width:760px){.day-card-title{font-size:23px}}
+
+
+/* Rebuilt print layout: cover, introduction, section dividers, then one complete frame per page. */
+@media print {
+  @page { size: A4 portrait; margin: 11mm; }
+  html, body, #root { width:100%!important; margin:0!important; padding:0!important; background:#fff!important; }
+  body { -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
+  .app-shell { width:100%!important; max-width:none!important; margin:0!important; padding:0!important; background:#fff!important; }
+  .topbar, .no-print, .book-toolbar, .book-actions, .bonus-fab { display:none!important; }
+  .book-screen { display:block!important; width:100%!important; max-width:none!important; margin:0!important; padding:0!important; }
+  .book-cover, .book-intro, .chapter-opener, .book-ending, .book-entry {
+    box-sizing:border-box!important; width:100%!important; margin:0!important;
+    break-inside:avoid!important; page-break-inside:avoid!important;
+  }
+  .book-cover {
+    height:275mm!important; min-height:0!important; padding:12mm!important;
+    display:flex!important; flex-direction:column!important; justify-content:space-between!important;
+    break-after:page!important; page-break-after:always!important;
+  }
+  .book-cover-art { flex:1 1 auto!important; min-height:0!important; margin:16mm 0!important; }
+  .book-intro {
+    height:275mm!important; min-height:0!important; padding:25mm 16mm!important;
+    display:flex!important; flex-direction:column!important; justify-content:center!important;
+    break-after:page!important; page-break-after:always!important;
+  }
+  .book-chapter { display:contents!important; }
+  .chapter-opener {
+    height:275mm!important; min-height:0!important; padding:20mm!important;
+    display:flex!important; flex-direction:column!important; justify-content:center!important;
+    break-after:page!important; page-break-after:always!important;
+  }
+  .book-entry {
+    height:275mm!important; min-height:0!important; max-height:275mm!important;
+    padding:5mm 0!important; display:grid!important;
+    grid-template-rows:auto minmax(0,1fr) auto!important;
+    align-content:stretch!important; justify-content:stretch!important;
+    gap:5mm!important; overflow:hidden!important;
+    break-after:page!important; page-break-after:always!important;
+  }
+  .book-entry-number { margin:0!important; padding:0!important; align-self:start!important; }
+  .book-entry>img, .book-entry>.book-placeholder {
+    display:flex!important; width:100%!important; height:100%!important;
+    min-height:0!important; max-height:none!important; flex:initial!important;
+    object-fit:contain!important; object-position:center!important;
+    background:#eee9df!important;
+  }
+  .book-entry-copy { align-self:end!important; margin:0!important; padding:0!important; }
+  .book-entry-copy h3 { margin:0 0 2mm!important; font-size:23pt!important; line-height:1.1!important; }
+  .book-entry-copy p { margin:0 0 2mm!important; font-size:10pt!important; line-height:1.4!important; }
+  .book-entry-copy small { display:block!important; margin-top:2mm!important; }
+  .book-ending {
+    height:275mm!important; min-height:0!important; padding:20mm!important;
+    display:flex!important; flex-direction:column!important; justify-content:center!important;
+    break-before:auto!important; page-break-before:auto!important;
+  }
+}
