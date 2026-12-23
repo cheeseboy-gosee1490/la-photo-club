@@ -39,7 +39,7 @@ body:has(.night-mode){background:#201f1c}
 .night-mode .icon-button,.night-mode .theme-toggle,.night-mode .day-switch button,.night-mode .secondary-button,.night-mode .text-button{background:transparent;border-color:#514c42;color:#ddd4c4}
 .night-mode .hero-desc,.night-mode .page-intro p,.night-mode .detail-prompt,.night-mode .detail-tip,.night-mode .home-finish p,.night-mode .book-intro p,.night-mode .book-entry-copy p{color:#b8b0a1}
 .night-mode .progress-track,.night-mode .mini-track{background:#49453c}
-.night-mode .day-card{filter:none;background:#302e29;border-color:#514c42;color:#e9e2d5}.night-mode .day-card-top,.night-mode .day-card-sub,.night-mode .card-arrow{color:#b8b0a1}.night-mode .day-card-title{color:#f0e8da}
+.night-mode .day-card{filter:brightness(.78) saturate(.8)}
 .night-mode .challenge-main small,.night-mode .challenge-status{color:#aaa18f}
 .night-mode .hunt-checkbox .check-box,.night-mode .complete-toggle .check-box{background:#302e29;border-color:#777061}
 .night-mode .home-finish,.night-mode .upload-panel,.night-mode .gallery-empty,.night-mode .privacy-note{background:#2b2924;border-color:#514c42;color:#e9e2d5}
@@ -55,15 +55,3 @@ body:has(.night-mode){background:#201f1c}
 .night-mode .footer{border-color:#45423b}
 .night-mode .challenge-row{background:transparent}
 @media(max-width:650px){.theme-toggle{padding:0 9px}.theme-toggle span{display:none}.topbar{gap:8px}}
-
-/* Strong contrast override for the three homepage cards in night mode */
-.app-shell.night-mode .day-cards .day-card,
-.app-shell.night-mode .day-cards .day-card.terracotta,
-.app-shell.night-mode .day-cards .day-card.olive,
-.app-shell.night-mode .day-cards .day-card.blue{background:#302e29!important;border-color:#514c42!important;color:#f0e8da!important;filter:none!important}
-.app-shell.night-mode .day-cards .day-card .day-card-top,
-.app-shell.night-mode .day-cards .day-card .day-card-sub,
-.app-shell.night-mode .day-cards .day-card .card-arrow{color:#c9c0b0!important}
-.app-shell.night-mode .day-cards .day-card .day-card-title{color:#f5eddf!important}
-
-.auth-screen{min-height:100vh;background:#f4f0e8;display:grid;place-items:center;padding:24px;color:#292820}.auth-card{width:min(440px,100%);background:#eee9df;border:1px solid #d9d3c7;padding:38px;display:flex;flex-direction:column;gap:16px}.auth-card h1{font-family:"Playfair Display",serif;font-size:46px;line-height:1.05;font-weight:500;margin:0;letter-spacing:-.04em}.auth-card h1 em{color:#b45f45}.auth-card p{font-size:12px;line-height:1.7;color:#777164;margin:0}.auth-card label{display:flex;flex-direction:column;gap:7px;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.08em;color:#777164}.auth-card input{border:1px solid #d5cec1;background:#f8f5ee;padding:13px;color:#292820;font:13px Arial,sans-serif;letter-spacing:normal}.auth-card .primary-button{justify-content:center;margin-top:5px}.auth-card .primary-button:disabled{opacity:.6}.auth-message{padding:10px;background:#e2ddcf}.auth-switch,.signout-button{border:0;background:transparent;color:#a45a43;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.08em;cursor:pointer}.signout-button{padding:8px}.night-mode .signout-button{color:#d7a18b}@media(max-width:650px){.auth-card{padding:26px}.auth-card h1{font-size:38px}}
