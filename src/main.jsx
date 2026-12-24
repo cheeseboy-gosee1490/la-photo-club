@@ -135,19 +135,35 @@ function App(){
    const bodyText=(t,x,y,size,color=C.ink,align="left")=>drawText(t,x,y,size,color,"Nunito Sans","400",align);
    const fitImage=(data,iw,ih,x,y,w,h)=>{const r=Math.min(w/iw,h/ih);const dw=iw*r,dh=ih*r;pdf.addImage(data,"JPEG",x+(w-dw)/2,y+(h-dh)/2,dw,dh,undefined,"FAST");};
    const footer=(n,chapter)=>{pdf.setDrawColor(220,211,195);pdf.setLineWidth(.3);pdf.line(16,280,194,280);label("LA PHOTO CLUB  ·  LOS ANGELES",16,286,C.muted,6);label(chapter,194,286,C.coral,6);drawText(String(n).padStart(2,"0"),194,292,7,C.muted,"Nunito Sans","400","right");};
-   // Cover
+   // Cover — a cleaner, editorial Los Angeles postcard
    fill(C.ink);pdf.rect(0,0,W,H,"F");
-   fill(C.orange);pdf.circle(155,96,42,"F");fill(C.coral);pdf.circle(155,96,30,"F");
-   pdf.setDrawColor(...C.green);pdf.setLineWidth(2.2);
-   for(const [x,y,k] of [[48,88,1],[91,60,.72],[130,130,.52]]){
-    pdf.line(x,y+27*k,x+3*k,y+4*k);pdf.line(x+3*k,y+4*k,x-11*k,y-10*k);pdf.line(x+3*k,y+4*k,x+18*k,y-12*k);pdf.line(x-11*k,y-10*k,x-21*k,y-1*k);pdf.line(x+18*k,y-12*k,x+27*k,y-1*k);
-    pdf.circle(x-21*k,y-1*k,8*k);pdf.circle(x+27*k,y-1*k,8*k);pdf.circle(x+3*k,y-17*k,9*k);
-   }
    label("LA PHOTO CLUB",17,20,[245,232,205],8);label("VOL. 01",193,20,[245,232,205],8);
-   fill(C.yellow);pdf.roundedRect(46,174,118,17,2,2,"F");heading("LOS ANGELES",105,181,17,C.ink,"center");
-   heading("Georgia’s LA adventure",17,235,27,C.paper);
-   label("THIRTY FRAMES  ·  THREE DAYS  ·  ONE LITTLE ADVENTURE",17,247,C.orange,7);
-   bodyText("A little photographic journal",17,260,9,[238,226,205]);
+   // Warm sunset, kept deliberately simple
+   fill(C.orange);pdf.circle(145,91,42,"F");
+   fill(C.coral);pdf.circle(145,91,31,"F");
+   // Distant hills and a pared-back LA skyline
+   fill(C.blue);pdf.triangle(0,157,70,117,135,157,"F");
+   fill(C.paper);pdf.triangle(88,157,145,119,210,157,"F");
+   fill(C.ink);pdf.rect(0,157,210,28,"F");
+   fill(C.blue);pdf.rect(12,139,13,18,"F");pdf.rect(29,130,17,27,"F");
+   pdf.rect(51,143,11,14,"F");pdf.rect(69,134,18,23,"F");
+   pdf.rect(94,145,12,12,"F");pdf.rect(113,136,15,21,"F");
+   pdf.rect(174,139,12,18,"F");pdf.rect(190,130,9,27,"F");
+   // One elegant palm silhouette instead of the confusing stick figures
+   pdf.setDrawColor(...C.green);pdf.setLineWidth(2.4);
+   pdf.line(48,165,54,111);
+   pdf.setLineWidth(1.8);
+   pdf.line(54,111,31,99);pdf.line(54,111,35,85);pdf.line(54,111,57,81);
+   pdf.line(54,111,77,88);pdf.line(54,111,83,105);
+   pdf.line(54,111,26,110);pdf.line(54,111,80,119);
+   // Fine horizon detail
+   pdf.setDrawColor(...C.yellow);pdf.setLineWidth(.7);pdf.line(15,185,195,185);
+   fill(C.yellow);pdf.roundedRect(17,196,57,12,2,2,"F");
+   label("LOS ANGELES",45.5,202,C.ink,7);
+   heading("Georgia’s LA",17,231,32,[245,232,205]);
+   heading("adventure.",17,254,32,[245,232,205]);
+   label("THIRTY FRAMES  ·  THREE DAYS  ·  ONE LITTLE ADVENTURE",17,269,C.orange,7);
+   bodyText("A little photographic journal",17,281,9,[238,226,205]);
    // Introduction
    pdf.addPage();fill(C.yellow);pdf.rect(0,0,W,H,"F");fill(C.paper);pdf.roundedRect(12,12,186,273,4,4,"F");
    label("A PERSONAL PHOTO JOURNAL",24,45,C.coral,8);
