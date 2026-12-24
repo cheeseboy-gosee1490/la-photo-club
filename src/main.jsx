@@ -72,8 +72,8 @@ async function photoBlobToJpeg(blob){
 
 function App(){
  const [screen,setScreen]=useState("home"),[day,setDay]=useState(1),[selected,setSelected]=useState(null);
- const [night,setNight]=useState(()=>localStorage.getItem("lapc-night-mode")==="true");
- useEffect(()=>{localStorage.setItem("lapc-night-mode",String(night));},[night]);
+ const [night,setNight]=useState(()=>{const saved=localStorage.getItem("lapc-night-mode-v2");return saved===null?true:saved==="true";});
+ useEffect(()=>{localStorage.setItem("lapc-night-mode-v2",String(night));},[night]);
  const [photos,setPhotos]=useState([]),[checks,setChecks]=useState(()=>{try{return JSON.parse(localStorage.getItem(progressKey)||"{}")}catch{return {}}});
  const [toast,setToast]=useState(""),[lightbox,setLightbox]=useState(null),[urls,setUrls]=useState({});
  const [bookTitle,setBookTitle]=useState("Los Angeles — A Photo Journal");
