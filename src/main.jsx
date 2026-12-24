@@ -138,9 +138,8 @@ function App(){
    // Cover — a cleaner, editorial Los Angeles postcard
    fill(C.ink);pdf.rect(0,0,W,H,"F");
    label("LA PHOTO CLUB",17,20,[245,232,205],8);label("VOL. 01",193,20,[245,232,205],8);
-   // Warm sunset, kept deliberately simple
-   fill(C.orange);pdf.circle(145,91,42,"F");
-   fill(C.coral);pdf.circle(145,91,31,"F");
+   // Simple, solid sunset disc — no concentric rings
+   fill(C.yellow);pdf.circle(145,91,37,"F");
    // Distant hills and a pared-back LA skyline
    fill(C.blue);pdf.triangle(0,157,70,117,135,157,"F");
    fill(C.paper);pdf.triangle(88,157,145,119,210,157,"F");
