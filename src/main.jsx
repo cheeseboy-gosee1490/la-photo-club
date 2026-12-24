@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowLeft, ArrowUpRight, BookOpen, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Image as ImageIcon, Plus, Printer, Sparkles, Upload, X, Moon, Sun } from "lucide-react";
+import { jsPDF } from "jspdf";
 import "./styles.css";
 
 const days = [
@@ -48,6 +49,27 @@ async function allPhotos(){const db=await dbOpen();return new Promise((res,rej)=
 async function putPhoto(p){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(p);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
 async function removePhoto(id){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
 const progressKey="la-photo-club-checks-v2";
+
+async function photoBlobToJpeg(blob){
+ let bitmap;
+ try { bitmap=await createImageBitmap(blob); }
+ catch {
+  const src=URL.createObjectURL(blob);
+  try {
+   bitmap=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});
+  } finally { URL.revokeObjectURL(src); }
+ }
+ const canvas=document.createElement("canvas");
+ const scale=Math.min(1,2200/Math.max(bitmap.width,bitmap.height));
+ canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+ canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#f3eee4";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+ if(bitmap.close)bitmap.close();
+ return {data:canvas.toDataURL("image/jpeg",0.9),width:canvas.width,height:canvas.height};
+}
+
 function App(){
  const [screen,setScreen]=useState("home"),[day,setDay]=useState(1),[selected,setSelected]=useState(null);
  const [night,setNight]=useState(()=>localStorage.getItem("lapc-night-mode")==="true");
@@ -55,6 +77,7 @@ function App(){
  const [photos,setPhotos]=useState([]),[checks,setChecks]=useState(()=>{try{return JSON.parse(localStorage.getItem(progressKey)||"{}")}catch{return {}}});
  const [toast,setToast]=useState(""),[lightbox,setLightbox]=useState(null),[urls,setUrls]=useState({});
  const [bookTitle,setBookTitle]=useState("Los Angeles — A Photo Journal");
+ const [exporting,setExporting]=useState(false);
  const [uploadTarget,setUploadTarget]=useState(null);
  const picker=useRef(null),bulkPicker=useRef(null);
  useEffect(()=>{allPhotos().then(setPhotos).catch(()=>notify("Photo storage isn't available in this browser."));},[]);
@@ -74,6 +97,81 @@ function App(){
  const del=async(p)=>{await removePhoto(p.id);setPhotos(await allPhotos());setLightbox(null);notify("Photograph removed.");};
  const mapped=photos.filter(p=>p.challengeId),inbox=photos.filter(p=>!p.challengeId);
  const assignedChallengeIds=new Set(mapped.map(p=>p.challengeId));
+ const exportPhotoBook=async()=>{
+  if(exporting)return;
+  setExporting(true);notify("Building your photo journal…");
+  try{
+   const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:"a4",compress:true});
+   const W=210,H=297;
+   const C={ink:[39,39,34],cream:[248,244,234],paper:[255,253,247],coral:[218,101,72],orange:[241,164,99],yellow:[248,205,105],blue:[95,151,169],green:[70,99,75],pink:[226,143,142],muted:[117,108,93]};
+   const fill=(c)=>pdf.setFillColor(...c), text=(c)=>pdf.setTextColor(...c);
+   const label=(t,x,y,color=C.muted,size=7)=>{pdf.setFont("helvetica","bold");pdf.setFontSize(size);text(color);pdf.text(t.toUpperCase(),x,y);};
+   const wrap=(t,x,y,max,size,color=C.ink,font="normal",leading=1.25)=>{pdf.setFont("helvetica",font);pdf.setFontSize(size);text(color);const lines=pdf.splitTextToSize(t,max);pdf.text(lines,x,y,{lineHeightFactor:leading});return lines.length;};
+   const fitImage=(data,iw,ih,x,y,w,h)=>{const r=Math.min(w/iw,h/ih);const dw=iw*r,dh=ih*r;pdf.addImage(data,"JPEG",x+(w-dw)/2,y+(h-dh)/2,dw,dh,undefined,"FAST");};
+   const footer=(n,chapter)=>{pdf.setDrawColor(220,211,195);pdf.setLineWidth(.3);pdf.line(16,280,194,280);label("LA PHOTO CLUB  ·  LOS ANGELES",16,286,C.muted,6);label(chapter,194,286,C.coral,6);pdf.setFont("helvetica","normal");pdf.setFontSize(7);text(C.muted);pdf.text(String(n).padStart(2,"0"),194,292,{align:"right"});};
+   // Cover
+   fill(C.ink);pdf.rect(0,0,W,H,"F");
+   fill(C.orange);pdf.circle(155,96,42,"F");fill(C.coral);pdf.circle(155,96,30,"F");
+   pdf.setDrawColor(...C.green);pdf.setLineWidth(2.2);
+   for(const [x,y,k] of [[48,88,1],[91,60,.72],[130,130,.52]]){
+    pdf.line(x,y+27*k,x+3*k,y+4*k);pdf.line(x+3*k,y+4*k,x-11*k,y-10*k);pdf.line(x+3*k,y+4*k,x+18*k,y-12*k);pdf.line(x-11*k,y-10*k,x-21*k,y-1*k);pdf.line(x+18*k,y-12*k,x+27*k,y-1*k);
+    pdf.circle(x-21*k,y-1*k,8*k);pdf.circle(x+27*k,y-1*k,8*k);pdf.circle(x+3*k,y-17*k,9*k);
+   }
+   label("LA PHOTO CLUB",17,20,[245,232,205],8);label("VOL. 01",193,20,[245,232,205],8);
+   fill(C.yellow);pdf.roundedRect(46,174,118,17,2,2,"F");pdf.setFont("helvetica","bold");pdf.setFontSize(17);text(C.ink);pdf.text("LOS ANGELES",{105,184},{align:"center"});
+   pdf.setFont("helvetica","bold");pdf.setFontSize(27);text(C.paper);pdf.text("Georgia’s LA adventure",17,235);
+   label("THIRTY FRAMES  ·  THREE DAYS  ·  ONE LITTLE ADVENTURE",17,247,C.orange,7);
+   pdf.setFont("helvetica","normal");pdf.setFontSize(9);text([238,226,205]);pdf.text("A little photographic journal",17,260);
+   // Introduction
+   pdf.addPage();fill(C.yellow);pdf.rect(0,0,W,H,"F");fill(C.paper);pdf.roundedRect(12,12,186,273,4,4,"F");
+   label("A PERSONAL PHOTO JOURNAL",24,45,C.coral,8);
+   pdf.setFont("helvetica","bold");pdf.setFontSize(31);text(C.ink);pdf.text(["Los Angeles,","through her lens."],24,82);
+   wrap("Thirty prompts. Three days. A collection of moments, details and unexpected discoveries.",24,105,150,13,C.muted,"normal",1.4);
+   fill(C.coral);pdf.roundedRect(24,145,162,31,3,3,"F");label(`${photos.filter(p=>p.challengeId).length} PHOTOGRAPHS IN THE COLLECTION`,34,163,C.paper,8);
+   label("THE CITY  /  THE DETAILS  /  THE FEELING",24,260,C.green,7);
+   // Chapters and frames
+   let page=3;
+   const chapterColors=[C.blue,C.orange,C.pink];
+   for(const d of days){
+    pdf.addPage();page++;
+    const cc=chapterColors[d.id-1];fill(cc);pdf.rect(0,0,W,H,"F");
+    fill(C.ink);pdf.circle(166,83,39,"F");fill(C.yellow);pdf.circle(166,83,27,"F");
+    label(`CHAPTER 0${d.id}`,18,28,C.paper,8);
+    pdf.setFont("helvetica","bold");pdf.setFontSize(37);text(C.ink);pdf.text(d.title,18,142);
+    pdf.setFont("helvetica","bold");pdf.setFontSize(13);text(C.paper);pdf.text(d.subtitle,18,155);
+    pdf.setDrawColor(...C.ink);pdf.setLineWidth(1);pdf.line(18,174,192,174);
+    wrap(d.intro,18,190,150,12,C.ink,"normal",1.35);
+    label("TEN FRAMES  ·  ONE CITY",18,265,C.ink,7);
+    for(let i=0;i<d.challenges.length;i++){
+     const c=d.challenges[i],p=photos.find(q=>q.challengeId===`${d.id}-${i}`);
+     pdf.addPage();page++;
+     fill(C.cream);pdf.rect(0,0,W,H,"F");
+     fill(cc);pdf.roundedRect(14,13,182,9,2,2,"F");
+     label(`0${String(i+1).padStart(2,"0")}   /   THE ${d.title.toUpperCase()}`,18,19,C.ink,6.5);
+     fill(C.paper);pdf.roundedRect(14,29,182,194,2,2,"F");
+     if(p?.blob){
+      try{const im=await photoBlobToJpeg(p.blob);fitImage(im.data,im.width,im.height,18,33,174,186);}
+      catch{fill([235,228,215]);pdf.rect(18,33,174,186,"F");label("IMAGE COULD NOT BE READ",24,125,C.muted,8);}
+     }else{
+      fill([239,231,216]);pdf.roundedRect(18,33,174,186,2,2,"F");
+      fill(cc);pdf.circle(105,112,18,"F");label("PHOTO TO COME",105,146,C.ink,8);
+     }
+     label(`PROMPT  ${String(i+1).padStart(2,"0")}`,17,239,C.coral,7);
+     pdf.setFont("helvetica","bold");pdf.setFontSize(23);text(C.ink);pdf.text(c[0],17,252);
+     wrap(c[1],17,261,170,9,C.muted,"normal",1.2);
+     footer(page,d.title);
+    }
+   }
+   pdf.addPage();fill(C.ink);pdf.rect(0,0,W,H,"F");
+   label("THE END — OR JUST THE BEGINNING",18,75,C.yellow,8);
+   pdf.setFont("helvetica","bold");pdf.setFontSize(34);text(C.paper);pdf.text("Keep looking.",18,132);text(C.coral);pdf.text("Keep collecting.",18,150);
+   label("LOS ANGELES  ·  LA PHOTO CLUB  ·  2026",18,265,C.yellow,7);
+   pdf.save("Georgias-LA-Photo-Journal.pdf");
+   notify("Your photo journal PDF is ready.");
+  }catch(err){console.error(err);notify("Couldn't build the PDF. Please try again.");}
+  finally{setExporting(false);}
+ };
+
  const percent=Math.round(count/total*100);
  const startPrint=()=>{setScreen("book");setTimeout(()=>window.print(),500);};
  const bookPages=days.flatMap(d=>d.challenges.map((c,i)=>({d,i,c,p:findPhoto(challengeId(d.id,i))})));
@@ -91,7 +189,7 @@ function App(){
   {screen==="hunt"&&<main className="inner-page"><button className="back-link" onClick={()=>setScreen("home")}><ChevronLeft size={16}/> THE JOURNAL</button><div className="page-intro"><span className="eyebrow">FIELD GUIDE</span><h1>{days[day-1].title}<em>.</em></h1><p>{days[day-1].intro}</p></div><div className="day-switch">{days.map(d=><button className={day===d.id?"selected":""} key={d.id} onClick={()=>setDay(d.id)}>{d.title.toUpperCase()}</button>)}</div><div className="challenge-list">{days[day-1].challenges.map((c,i)=>{const id=challengeId(day,i),p=findPhoto(id);return <div className="challenge-row" key={id}><span className="challenge-index">{String(i+1).padStart(2,"0")}</span><button className="challenge-main" onClick={()=>openChallenge(day,i)}><strong>{c[0]}</strong><small>{c[1]}</small></button><label className="hunt-checkbox" aria-label={`Mark ${c[0]} as done`}><input type="checkbox" checked={!!checks[id]} onChange={e=>setDone(id,e.target.checked)}/><span className="check-box">{checks[id]&&<Check size={14}/>}</span></label></div>})}</div><div className="day-bottom"><span>{days[day-1].challenges.filter((_,i)=>done(challengeId(day,i))).length} OF 10 COLLECTED</span><span>TAKE THEM ON YOUR CAMERA</span></div></main>}
   {screen==="challenge"&&selected&&(()=>{const d=days[selected.d-1],c=d.challenges[selected.i],p=findPhoto(selected.id);return <main className="inner-page challenge-detail"><button className="back-link" onClick={()=>setScreen("hunt")}><ChevronLeft size={16}/> {days[selected.d-1].title.toUpperCase()} CHALLENGES</button><div className="detail-number">FRAME {String(selected.i+1).padStart(2,"0")} </div><h1>{c[0]}<em>.</em></h1><p className="detail-prompt">{c[1]}</p><p className="detail-tip">{c[2]}</p><div className="photo-stage">{p&&urls[p.id]?<img src={urls[p.id]} alt={c[0]} onClick={()=>setLightbox(p)}/>:<div className="empty-photo"><ImageIcon size={35}/><span>YOUR FRAME GOES HERE</span><small>Take it on your camera. Add it when you're home.</small></div>}</div><button className={`complete-toggle ${done(selected.id)?"checked":""}`} onClick={()=>setDone(selected.id,!checks[selected.id])}><span className="check-box">{done(selected.id)&&<Check size={14}/>}</span>{done(selected.id)?"Marked as collected":"Mark as collected"}<span className="manual-note">PHOTO OPTIONAL</span></button><div className="detail-nav"><button disabled={selected.i===0} onClick={()=>openChallenge(selected.d,selected.i-1)}><ChevronLeft size={16}/> PREVIOUS</button><button disabled={selected.i===9} onClick={()=>openChallenge(selected.d,selected.i+1)}>NEXT FRAME <ChevronRight size={16}/></button></div></main>})()}
   {screen==="gallery"&&<main className="inner-page gallery-page"><button className="back-link" onClick={()=>setScreen("home")}><ChevronLeft size={16}/> THE JOURNAL</button><div className="page-intro"><span className="eyebrow">YOUR CAMERA-ROLL IMPORT</span><h1>The photo desk<em>.</em></h1><p>Move the pictures from your camera to your phone, then bring them in here. Add a whole batch at once, and match each image to a challenge.</p></div><div className="upload-panel"><div><strong>Import from your phone</strong><small>Select one or more images from your camera roll.</small></div><button className="primary-button" onClick={()=>bulkPicker.current?.click()}><Upload size={16}/> Choose photos</button></div>{inbox.length>0&&<><div className="section-heading compact-heading"><div><span className="eyebrow">READY TO FILE</span><h2>Unassigned photographs</h2></div><span className="progress-number">{inbox.length}</span></div><div className="inbox-grid">{inbox.map(p=><div className="inbox-card" key={p.id}><img src={urls[p.id]} alt={p.title}/><div><strong>{p.title}</strong><select defaultValue="" onChange={e=>e.target.value&&assign(p,e.target.value)}><option value="">Choose a challenge…</option>{days.map(d=><optgroup label={`Day ${d.id} — ${d.title}`}>{d.challenges.map((c,i)=>{const id=challengeId(d.id,i);return !assignedChallengeIds.has(id)?<option key={id} value={id}>{c[0]}</option>:null;})}</optgroup>)}</select></div><button className="remove-photo" onClick={()=>del(p)} aria-label="Delete photo"><X size={15}/></button></div>)}</div></>}{mapped.length>0&&<><div className="section-heading compact-heading"><div><span className="eyebrow">YOUR COLLECTION</span><h2>Filed photographs</h2></div><span className="progress-number">{mapped.length}</span></div><div className="gallery-grid">{mapped.map(p=><button className="gallery-photo" key={p.id} onClick={()=>setLightbox(p)}><img src={urls[p.id]} alt={p.title}/><span>{days[p.day-1].title.toUpperCase()} · {p.title}</span></button>)}</div></>}{photos.length===0&&<div className="gallery-empty"><ImageIcon size={34}/><strong>Your photo desk is ready.</strong><span>Import the photos from your camera roll when you're home.</span></div>}<div className="privacy-note">PHOTOS ARE CURRENTLY STORED IN THIS BROWSER ON THIS DEVICE. CLOUD BACKUP WILL BE CONFIGURED BEFORE THE FINAL DEPLOYMENT.</div></main>}
-  {screen==="book"&&<main className="book-screen"><div className="book-toolbar no-print"><button className="back-link" onClick={()=>setScreen("home")}><ChevronLeft size={16}/> THE JOURNAL</button><div><button className="secondary-button" onClick={()=>window.print()}><Printer size={16}/> Print / Save PDF</button></div></div><section className="book-cover"><div className="book-cover-top">LA PHOTO CLUB <span>VOL. 01</span></div><div className="book-cover-art"><div className="cover-sun"/><div className="cover-palms">♧ ♧</div><span>LOS ANGELES</span></div><div className="book-cover-bottom"><h1>{bookTitle}</h1><p>THIRTY FRAMES · THREE DAYS · ONE LITTLE ADVENTURE</p></div></section><div className="book-intro"><span className="eyebrow">A PERSONAL PHOTO JOURNAL</span><h2>Los Angeles, through her lens.</h2><p>Thirty prompts. Three days. A collection of moments, details and unexpected discoveries.</p><div className="book-completion">{mapped.length} OF 30 PHOTOGRAPHS UPLOADED</div></div>{days.map(d=><section className="book-chapter" key={d.id}><div className="chapter-opener"><span>{d.title.toUpperCase()}</span><h2>{d.title}<em>.</em></h2><p>{d.subtitle}</p></div>{d.challenges.map((c,i)=>{const p=findPhoto(challengeId(d.id,i));return <article className={`book-entry ${p?"has-photo":""}`} key={i}><div className="book-entry-number">0{String(i+1).padStart(2,"0")}</div>{p&&urls[p.id]?<img src={urls[p.id]} alt={c[0]}/>:<div className="book-placeholder"><ImageIcon size={25}/><span>PHOTOGRAPH NOT ADDED</span></div>}<div className="book-entry-copy"><h3>{c[0]}</h3><p>{c[1]}</p>{p&&<small>LOS ANGELES · DAY 0{d.id}</small>}</div></article>})}</section>)}<section className="book-ending"><span>THE END — OR JUST THE BEGINNING</span><h2>Keep looking.<br/><em>Keep collecting.</em></h2><p>Los Angeles · LA Photo Club · 2026</p></section><div className="book-actions no-print"><button className="primary-button" onClick={()=>window.print()}><Download size={16}/> Download print-ready PDF</button><p>Use your browser's print dialog and choose “Save as PDF”. For best results, enable background graphics.</p></div></main>}
+  {screen==="book"&&<main className="book-screen"><div className="book-toolbar no-print"><button className="back-link" onClick={()=>setScreen("home")}><ChevronLeft size={16}/> THE JOURNAL</button><button className="primary-button" onClick={exportPhotoBook} disabled={exporting}><Download size={16}/> {exporting?"Building your journal…":"Download designed PDF"}</button></div><div className="book-preview-intro"><span className="eyebrow">YOUR PHOTO BOOK</span><h1>Thirty frames.<br/><em>One LA adventure.</em></h1><p>A colourful, print-ready journal made from your photographs.</p><div className="book-preview-stats"><strong>{mapped.length} / 30</strong><span>photographs matched</span></div></div><div className="book-preview-grid">{days.map(d=><section className="book-preview-day" key={d.id}><span className="eyebrow">CHAPTER 0{d.id}</span><h2>{d.title}</h2><p>{d.subtitle}</p><div className="book-preview-strip">{d.challenges.slice(0,3).map((c,i)=>{const p=findPhoto(challengeId(d.id,i));return <div key={i}>{p&&urls[p.id]?<img src={urls[p.id]} alt={c[0]}/>:<span className="preview-empty">✳</span>}</div>})}</div></section>)}</div><div className="book-export-note">THE PDF IS BUILT DIRECTLY FROM YOUR ORIGINAL PHOTOS — NO BROWSER PRINT DIALOG OR SCALING REQUIRED.</div></main>}
   {lightbox&&<div className="modal-backdrop no-print" onClick={()=>setLightbox(null)}><div className="lightbox" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setLightbox(null)}><X/></button><img src={urls[lightbox.id]} alt={lightbox.title}/><div className="lightbox-caption"><div><span>{lightbox.day?days[lightbox.day-1].title.toUpperCase():""}</span><strong>{lightbox.title}</strong></div><button onClick={()=>del(lightbox)}><X size={15}/> REMOVE</button></div></div></div>}
   <button className="bonus-fab no-print" onClick={()=>setScreen("book")}><BookOpen size={16}/><span>PHOTO BOOK</span></button>{toast&&<div className="toast no-print"><Check size={15}/>{toast}</div>}
  </div>;
