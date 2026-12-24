@@ -166,10 +166,10 @@ function App(){
    // Introduction
    pdf.addPage();fill(C.yellow);pdf.rect(0,0,W,H,"F");fill(C.paper);pdf.roundedRect(12,12,186,273,4,4,"F");
    label("A PERSONAL PHOTO JOURNAL",24,45,C.coral,8);
-   heading("Los Angeles,",24,75,31,C.ink);heading("through her lens.",24,91,31,C.ink);
-   wrap("Thirty prompts. Three days. A collection of moments, details and unexpected discoveries.",24,105,150,13,C.muted,"normal",1.4);
+   heading("Los Angeles,",24,75,31,[245,232,205]);heading("through her lens.",24,91,31,[245,232,205]);
+   wrap("Thirty prompts. Three days. A collection of moments, details and unexpected discoveries.",24,105,150,13,[220,224,230],"normal",1.4);
    fill(C.coral);pdf.roundedRect(24,145,162,31,3,3,"F");label(`${photos.filter(p=>p.challengeId).length} PHOTOGRAPHS IN THE COLLECTION`,34,163,C.paper,8);
-   label("THE CITY  /  THE DETAILS  /  THE FEELING",24,260,C.green,7);
+   label("THE CITY  /  THE DETAILS  /  THE FEELING",24,260,C.yellow,7);
    // Chapters and frames
    let page=3;
    const chapterColors=[C.blue,C.orange,C.pink];
@@ -198,14 +198,14 @@ function App(){
       fill(cc);pdf.circle(105,112,18,"F");label("PHOTO TO COME",105,146,C.ink,8);
      }
      label(`PROMPT  ${String(i+1).padStart(2,"0")}`,17,239,C.coral,7);
-     heading(c[0],17,252,23,C.ink);
+     heading(c[0],17,252,23,[245,232,205]);
      wrap(c[1],17,261,170,9,C.muted,"normal",1.2);
      footer(page,d.title);
     }
    }
    pdf.addPage();fill(C.ink);pdf.rect(0,0,W,H,"F");
    label("THE END — OR JUST THE BEGINNING",18,75,C.yellow,8);
-   heading("Keep looking.",18,132,34,C.paper);heading("Keep collecting.",18,150,34,C.coral);
+   heading("Keep looking.",18,132,34,[245,232,205]);heading("Keep collecting.",18,150,34,C.coral);
    label("LOS ANGELES  ·  LA PHOTO CLUB  ·  2026",18,265,C.yellow,7);
    pdf.save("Georgias-LA-Photo-Journal.pdf");
    notify("Your photo journal PDF is ready.");
