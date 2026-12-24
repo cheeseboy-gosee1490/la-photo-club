@@ -185,6 +185,8 @@ function App(){
     label("TEN FRAMES  ·  ONE CITY",18,265,C.ink,7);
     for(let i=0;i<d.challenges.length;i++){
      const c=d.challenges[i],p=photos.find(q=>q.challengeId===`${d.id}-${i}`);
+     // Only include challenge pages that have an assigned photograph.
+     if(!p)continue;
      pdf.addPage();page++;
      fill(C.cream);pdf.rect(0,0,W,H,"F");
      fill(cc);pdf.roundedRect(14,13,182,9,2,2,"F");
