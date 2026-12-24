@@ -225,3 +225,24 @@ body{background:#fff3dc;color:#172b55}
   .book-entry-copy small { display:block!important; margin-top:1mm!important; }
   .book-ending { display:flex!important; flex-direction:column!important; justify-content:center!important; }
 }
+
+/* Designed photo-book preview */
+.book-preview-intro{background:#f7d18b;border:2px solid #292923;padding:42px 34px;margin:0 0 22px;position:relative;overflow:hidden}
+.book-preview-intro:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#e16d50;right:-35px;top:-55px;opacity:.9}
+.book-preview-intro .eyebrow,.book-preview-day .eyebrow{font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.14em;color:#394b3a;position:relative;z-index:1}
+.book-preview-intro h1{font-family:"Lilita One",sans-serif;font-size:clamp(38px,7vw,66px);line-height:.98;font-weight:500;letter-spacing:-.04em;margin:20px 0 12px;position:relative;z-index:1;color:#292923}
+.book-preview-intro h1 em{color:#b64e3b;font-style:normal}
+.book-preview-intro p{font-size:14px;color:#4e5143;max-width:360px;position:relative;z-index:1}
+.book-preview-stats{display:flex;align-items:baseline;gap:9px;margin-top:28px;position:relative;z-index:1}
+.book-preview-stats strong{font-family:"Lilita One",sans-serif;font-size:28px;color:#292923}.book-preview-stats span{font-size:11px;color:#5d5b4e}
+.book-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.book-preview-day{padding:18px 14px;background:#f7f3e9;border:1px solid #d8cbb7;min-width:0}
+.book-preview-day:nth-child(2){background:#f2b276}.book-preview-day:nth-child(3){background:#e8a3a0}
+.book-preview-day h2{font-family:"Lilita One",sans-serif;font-size:25px;font-weight:500;margin:9px 0 0;color:#292923}
+.book-preview-day p{font-size:11px;color:#5c564c;margin:0 0 14px}
+.book-preview-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.book-preview-strip>div{aspect-ratio:1;background:#e7dfd0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.book-preview-strip img{width:100%;height:100%;object-fit:cover}.preview-empty{font-size:24px;color:#b45f45}
+.book-export-note{font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.1em;line-height:1.7;color:#82796a;margin-top:20px;padding:14px 0;border-top:1px solid #d8cbb7}
+.book-toolbar .primary-button:disabled{opacity:.65;cursor:wait}
+@media(max-width:650px){.book-preview-intro{padding:30px 22px}.book-preview-grid{grid-template-columns:1fr}.book-preview-day{padding:18px}.book-preview-strip>div{aspect-ratio:1.3}}
