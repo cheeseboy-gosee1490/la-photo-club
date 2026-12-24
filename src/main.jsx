@@ -72,8 +72,8 @@ async function photoBlobToJpeg(blob){
 
 function App(){
  const [screen,setScreen]=useState("home"),[day,setDay]=useState(1),[selected,setSelected]=useState(null);
- const [night,setNight]=useState(()=>{const saved=localStorage.getItem("lapc-night-mode-v2");return saved===null?true:saved==="true";});
- useEffect(()=>{localStorage.setItem("lapc-night-mode-v2",String(night));},[night]);
+ const [night,setNight]=useState(()=>localStorage.getItem("lapc-night-mode")==="true");
+ useEffect(()=>{localStorage.setItem("lapc-night-mode",String(night));},[night]);
  const [photos,setPhotos]=useState([]),[checks,setChecks]=useState(()=>{try{return JSON.parse(localStorage.getItem(progressKey)||"{}")}catch{return {}}});
  const [toast,setToast]=useState(""),[lightbox,setLightbox]=useState(null),[urls,setUrls]=useState({});
  const [bookTitle,setBookTitle]=useState("Los Angeles — A Photo Journal");
@@ -103,7 +103,7 @@ function App(){
   try{
    const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:"a4",compress:true});
    const W=210,H=297;
-   const C={ink:[39,39,34],cream:[248,244,234],paper:[255,253,247],coral:[218,101,72],orange:[241,164,99],yellow:[248,205,105],blue:[95,151,169],green:[70,99,75],pink:[226,143,142],muted:[117,108,93]};
+   const C={ink:[19,27,45],cream:[25,34,54],paper:[34,45,68],coral:[255,126,99],orange:[255,174,105],yellow:[255,211,112],blue:[103,183,211],green:[132,177,139],pink:[241,145,169],muted:[207,211,218]};
    const fill=(c)=>pdf.setFillColor(...c), text=(c)=>pdf.setTextColor(...c);
    // Render text with the exact web fonts used by the site, then place it sharply in the PDF.
    await document.fonts.load('700 32px "Lilita One"');
@@ -177,9 +177,9 @@ function App(){
      fill(C.paper);pdf.roundedRect(14,29,182,194,2,2,"F");
      if(p?.blob){
       try{const im=await photoBlobToJpeg(p.blob);fitImage(im.data,im.width,im.height,18,33,174,186);}
-      catch{fill([235,228,215]);pdf.rect(18,33,174,186,"F");label("IMAGE COULD NOT BE READ",24,125,C.muted,8);}
+      catch{fill([38,48,69]);pdf.rect(18,33,174,186,"F");label("IMAGE COULD NOT BE READ",24,125,C.muted,8);}
      }else{
-      fill([239,231,216]);pdf.roundedRect(18,33,174,186,2,2,"F");
+      fill([38,48,69]);pdf.roundedRect(18,33,174,186,2,2,"F");
       fill(cc);pdf.circle(105,112,18,"F");label("PHOTO TO COME",105,146,C.ink,8);
      }
      label(`PROMPT  ${String(i+1).padStart(2,"0")}`,17,239,C.coral,7);
