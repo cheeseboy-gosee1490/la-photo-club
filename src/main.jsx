@@ -105,10 +105,36 @@ function App(){
    const W=210,H=297;
    const C={ink:[39,39,34],cream:[248,244,234],paper:[255,253,247],coral:[218,101,72],orange:[241,164,99],yellow:[248,205,105],blue:[95,151,169],green:[70,99,75],pink:[226,143,142],muted:[117,108,93]};
    const fill=(c)=>pdf.setFillColor(...c), text=(c)=>pdf.setTextColor(...c);
-   const label=(t,x,y,color=C.muted,size=7)=>{pdf.setFont("helvetica","bold");pdf.setFontSize(size);text(color);pdf.text(t.toUpperCase(),x,y);};
-   const wrap=(t,x,y,max,size,color=C.ink,font="normal",leading=1.25)=>{pdf.setFont("helvetica",font);pdf.setFontSize(size);text(color);const lines=pdf.splitTextToSize(t,max);pdf.text(lines,x,y,{lineHeightFactor:leading});return lines.length;};
+   // Render text with the exact web fonts used by the site, then place it sharply in the PDF.
+   await document.fonts.load('700 32px "Lilita One"');
+   await document.fonts.load('700 16px "Nunito Sans"');
+   await document.fonts.load('400 16px "Nunito Sans"');
+   const drawText=(value,x,y,size,color=C.ink,font="Nunito Sans",weight="400",align="left")=>{
+    const str=String(value),scale=3,canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+    ctx.font=`${weight} ${size*scale}px "${font}"`;
+    const width=Math.max(2,Math.ceil(ctx.measureText(str).width+8));
+    const height=Math.ceil(size*scale*1.65);
+    canvas.width=width;canvas.height=height;
+    const c=canvas.getContext("2d");c.font=`${weight} ${size*scale}px "${font}"`;c.textBaseline="middle";
+    c.fillStyle=`rgb(${color.join(",")})`;c.textAlign=align==="center"?"center":align==="right"?"right":"left";
+    c.fillText(str,align==="center"?width/2:align==="right"?width-4:4,height/2);
+    const mm=25.4/(72*scale),w=width*mm,h=height*mm;
+    pdf.addImage(canvas.toDataURL("image/png"),"PNG",align==="center"?x-w/2:align==="right"?x-w:x,y-h/2,w,h,undefined,"FAST");
+   };
+   const label=(t,x,y,color=C.muted,size=7)=>drawText(String(t).toUpperCase(),x,y,size,color,"Nunito Sans","800");
+   const wrap=(t,x,y,max,size,color=C.ink,font="Nunito Sans",leading=1.25)=>{
+    const scale=3,canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+    ctx.font=`400 ${size*scale}px "${font}"`;
+    const words=String(t).split(/\\s+/),lines=[];let line="";
+    for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>max/(25.4/(72*scale))&&line){lines.push(line);line=word;}else line=test;}
+    if(line)lines.push(line);
+    lines.forEach((ln,i)=>drawText(ln,x,y+i*size*leading,size,color,font,"400"));
+    return lines.length;
+   };
+   const heading=(t,x,y,size,color=C.ink,align="left")=>drawText(t,x,y,size,color,"Lilita One","400",align);
+   const bodyText=(t,x,y,size,color=C.ink,align="left")=>drawText(t,x,y,size,color,"Nunito Sans","400",align);
    const fitImage=(data,iw,ih,x,y,w,h)=>{const r=Math.min(w/iw,h/ih);const dw=iw*r,dh=ih*r;pdf.addImage(data,"JPEG",x+(w-dw)/2,y+(h-dh)/2,dw,dh,undefined,"FAST");};
-   const footer=(n,chapter)=>{pdf.setDrawColor(220,211,195);pdf.setLineWidth(.3);pdf.line(16,280,194,280);label("LA PHOTO CLUB  ·  LOS ANGELES",16,286,C.muted,6);label(chapter,194,286,C.coral,6);pdf.setFont("helvetica","normal");pdf.setFontSize(7);text(C.muted);pdf.text(String(n).padStart(2,"0"),194,292,{align:"right"});};
+   const footer=(n,chapter)=>{pdf.setDrawColor(220,211,195);pdf.setLineWidth(.3);pdf.line(16,280,194,280);label("LA PHOTO CLUB  ·  LOS ANGELES",16,286,C.muted,6);label(chapter,194,286,C.coral,6);drawText(String(n).padStart(2,"0"),194,292,7,C.muted,"Nunito Sans","400","right");};
    // Cover
    fill(C.ink);pdf.rect(0,0,W,H,"F");
    fill(C.orange);pdf.circle(155,96,42,"F");fill(C.coral);pdf.circle(155,96,30,"F");
@@ -118,14 +144,14 @@ function App(){
     pdf.circle(x-21*k,y-1*k,8*k);pdf.circle(x+27*k,y-1*k,8*k);pdf.circle(x+3*k,y-17*k,9*k);
    }
    label("LA PHOTO CLUB",17,20,[245,232,205],8);label("VOL. 01",193,20,[245,232,205],8);
-   fill(C.yellow);pdf.roundedRect(46,174,118,17,2,2,"F");pdf.setFont("helvetica","bold");pdf.setFontSize(17);text(C.ink);pdf.text("LOS ANGELES",105,184,{align:"center"});
-   pdf.setFont("helvetica","bold");pdf.setFontSize(27);text(C.paper);pdf.text("Georgia’s LA adventure",17,235);
+   fill(C.yellow);pdf.roundedRect(46,174,118,17,2,2,"F");heading("LOS ANGELES",105,181,17,C.ink,"center");
+   heading("Georgia’s LA adventure",17,235,27,C.paper);
    label("THIRTY FRAMES  ·  THREE DAYS  ·  ONE LITTLE ADVENTURE",17,247,C.orange,7);
-   pdf.setFont("helvetica","normal");pdf.setFontSize(9);text([238,226,205]);pdf.text("A little photographic journal",17,260);
+   bodyText("A little photographic journal",17,260,9,[238,226,205]);
    // Introduction
    pdf.addPage();fill(C.yellow);pdf.rect(0,0,W,H,"F");fill(C.paper);pdf.roundedRect(12,12,186,273,4,4,"F");
    label("A PERSONAL PHOTO JOURNAL",24,45,C.coral,8);
-   pdf.setFont("helvetica","bold");pdf.setFontSize(31);text(C.ink);pdf.text(["Los Angeles,","through her lens."],24,82);
+   heading("Los Angeles,",24,75,31,C.ink);heading("through her lens.",24,91,31,C.ink);
    wrap("Thirty prompts. Three days. A collection of moments, details and unexpected discoveries.",24,105,150,13,C.muted,"normal",1.4);
    fill(C.coral);pdf.roundedRect(24,145,162,31,3,3,"F");label(`${photos.filter(p=>p.challengeId).length} PHOTOGRAPHS IN THE COLLECTION`,34,163,C.paper,8);
    label("THE CITY  /  THE DETAILS  /  THE FEELING",24,260,C.green,7);
@@ -137,8 +163,8 @@ function App(){
     const cc=chapterColors[d.id-1];fill(cc);pdf.rect(0,0,W,H,"F");
     fill(C.ink);pdf.circle(166,83,39,"F");fill(C.yellow);pdf.circle(166,83,27,"F");
     label(`CHAPTER 0${d.id}`,18,28,C.paper,8);
-    pdf.setFont("helvetica","bold");pdf.setFontSize(37);text(C.ink);pdf.text(d.title,18,142);
-    pdf.setFont("helvetica","bold");pdf.setFontSize(13);text(C.paper);pdf.text(d.subtitle,18,155);
+    heading(d.title,18,142,37,C.ink);
+    bodyText(d.subtitle,18,155,13,C.paper);
     pdf.setDrawColor(...C.ink);pdf.setLineWidth(1);pdf.line(18,174,192,174);
     wrap(d.intro,18,190,150,12,C.ink,"normal",1.35);
     label("TEN FRAMES  ·  ONE CITY",18,265,C.ink,7);
@@ -157,14 +183,14 @@ function App(){
       fill(cc);pdf.circle(105,112,18,"F");label("PHOTO TO COME",105,146,C.ink,8);
      }
      label(`PROMPT  ${String(i+1).padStart(2,"0")}`,17,239,C.coral,7);
-     pdf.setFont("helvetica","bold");pdf.setFontSize(23);text(C.ink);pdf.text(c[0],17,252);
+     heading(c[0],17,252,23,C.ink);
      wrap(c[1],17,261,170,9,C.muted,"normal",1.2);
      footer(page,d.title);
     }
    }
    pdf.addPage();fill(C.ink);pdf.rect(0,0,W,H,"F");
    label("THE END — OR JUST THE BEGINNING",18,75,C.yellow,8);
-   pdf.setFont("helvetica","bold");pdf.setFontSize(34);text(C.paper);pdf.text("Keep looking.",18,132);text(C.coral);pdf.text("Keep collecting.",18,150);
+   heading("Keep looking.",18,132,34,C.paper);heading("Keep collecting.",18,150,34,C.coral);
    label("LOS ANGELES  ·  LA PHOTO CLUB  ·  2026",18,265,C.yellow,7);
    pdf.save("Georgias-LA-Photo-Journal.pdf");
    notify("Your photo journal PDF is ready.");
