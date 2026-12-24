@@ -118,7 +118,7 @@ function App(){
     pdf.circle(x-21*k,y-1*k,8*k);pdf.circle(x+27*k,y-1*k,8*k);pdf.circle(x+3*k,y-17*k,9*k);
    }
    label("LA PHOTO CLUB",17,20,[245,232,205],8);label("VOL. 01",193,20,[245,232,205],8);
-   fill(C.yellow);pdf.roundedRect(46,174,118,17,2,2,"F");pdf.setFont("helvetica","bold");pdf.setFontSize(17);text(C.ink);pdf.text("LOS ANGELES",{105,184},{align:"center"});
+   fill(C.yellow);pdf.roundedRect(46,174,118,17,2,2,"F");pdf.setFont("helvetica","bold");pdf.setFontSize(17);text(C.ink);pdf.text("LOS ANGELES",105,184,{align:"center"});
    pdf.setFont("helvetica","bold");pdf.setFontSize(27);text(C.paper);pdf.text("Georgia’s LA adventure",17,235);
    label("THIRTY FRAMES  ·  THREE DAYS  ·  ONE LITTLE ADVENTURE",17,247,C.orange,7);
    pdf.setFont("helvetica","normal");pdf.setFontSize(9);text([238,226,205]);pdf.text("A little photographic journal",17,260);
